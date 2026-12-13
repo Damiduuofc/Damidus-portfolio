@@ -141,6 +141,12 @@
   line-height: 1.25;
   letter-spacing: -0.01em;
 }
+.pcard-description {
+  margin: 0;
+  color: #cfc8d6;
+  font-size: 15px;
+  line-height: 1.55;
+}
 .pcard-tags {
   list-style: none;
   margin: 0;
@@ -234,4 +240,116 @@
   .pcard-footer {
     margin: 12px 6px 4px;
   }
+}
+
+.pcard-link > .pcard-trigger {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: inherit;
+}
+.pcard-trigger:focus-visible {
+  outline: 2px solid var(--accentColor);
+  outline-offset: -3px;
+}
+html:has(.project-dialog[open]),
+body:has(.project-dialog[open]) {
+  overflow: hidden !important;
+}
+.project-dialog {
+  width: min(940px, 92vw);
+  max-height: 90dvh;
+  margin: auto;
+  padding: 0;
+  border: 1px solid #c2a4ff45;
+  border-radius: 24px;
+  color: var(--textColor);
+  background: #151018;
+  overscroll-behavior: contain;
+}
+.project-dialog::backdrop {
+  background: #07050acc;
+  backdrop-filter: blur(8px);
+}
+.project-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  position: relative;
+  padding: 20px;
+  gap: 32px;
+}
+.project-panel > img {
+  width: 100%;
+  max-height: 65dvh;
+  object-fit: contain;
+  border-radius: 14px;
+}
+.project-close {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #201a26;
+  border: 1px solid #ffffff30;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+}
+.project-info {
+  padding: 22px 18px 12px 0;
+}
+.project-info > span {
+  font-size: 13px;
+  color: var(--accentColor);
+}
+.project-info h2 {
+  margin: 8px 0 14px;
+  font-size: clamp(23px, 3vw, 32px);
+  line-height: 1.15;
+}
+.project-info h3 {
+  margin: 22px 0 10px;
+  font-size: 15px;
+}
+.project-info a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 26px;
+  padding: 12px 20px;
+  border-radius: 30px;
+  background: var(--accentColor);
+  color: #100b15;
+  font-weight: 600;
+}
+.project-info a:hover,
+.project-close:hover {
+  background: white;
+  color: #100b15;
+}
+@media (max-width: 700px) {
+  .project-panel {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 16px;
+  }
+  .project-panel > img {
+    max-height: 32dvh;
+  }
+  .project-info {
+    padding: 0 4px 6px;
+  }
+}
+.project-info .pcard-tags li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  font-size: 13px;
 }

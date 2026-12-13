@@ -38,10 +38,6 @@ const ProjectsPage = () => {
       <div className="projects-container section-container">
         <div className="projects-header mt-5" data-reveal="up">
           <div>
-            <p className="projects-eyebrow">
-              <span className="projects-dot" aria-hidden="true" /> Selected work · {workData.length}{" "}
-              projects
-            </p>
             <h1 className="projects-title mt-5">
               All <span>Projects</span>
             </h1>
@@ -84,7 +80,7 @@ const ProjectsPage = () => {
               key={project.id}
               style={{ animationDelay: `${i * 70}ms` }}
             >
-              <ProjectCard project={project} index={index} />
+              <ProjectCard project={project} index={index} withDetails />
             </div>
           ))}
         </div>
