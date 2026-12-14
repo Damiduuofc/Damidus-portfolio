@@ -37,7 +37,7 @@ export const workData: WorkItem[] = [
     width: 1600,
     height: 950,
     video: "",
-    link: "https://www.rackdusc.org",
+    link: "https://rac-kdusc.vercel.app",
   },
   {
     id: 3,
