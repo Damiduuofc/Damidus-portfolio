@@ -21,7 +21,7 @@ import { useScrollReveal } from "./hooks/useScrollReveal";
 
 const HomePage = () => {
   usePageMeta(
-    "Damidu Abeysinghe | Full-Stack Developer & UI/UX Designer",
+    "Damidu Abeysinghe | Full-Stack Developer",
     "Explore web projects and UI/UX design by Damidu Abeysinghe, a full-stack developer in Sri Lanka who publishes AI research as DDT Abeysinghe.",
     "/"
   );
