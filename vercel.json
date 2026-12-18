@@ -13,15 +13,7 @@
   "headers": [
     {
       "source": "/(images|models|draco|volunteering)/(.*)",
-      "redirects": [
-    {
-      "source": "/:path*",
-      "has": [{ "type": "host", "value": "damidus-portfolio.vercel.app" }],
-      "destination": "https://damiduuofc.dev/:path*",
-      "permanent": true
-    }
-  ],
-  "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000, stale-while-revalidate=86400" }]
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000, stale-while-revalidate=86400" }]
     }
   ]
 }
