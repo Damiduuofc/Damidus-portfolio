@@ -2,7 +2,7 @@ import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { workData } from "./src/util/Data";
 
-const SITE_URL = "https://damidus-portfolio.vercel.app";
+const SITE_URL = "https://damiduuofc.dev";
 
 const escapeHtml = (value: string) =>
   value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

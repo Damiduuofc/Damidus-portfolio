@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-const SITE_URL = "https://damidus-portfolio.vercel.app";
+const SITE_URL = "https://damiduuofc.dev";
 
 const setMeta = (selector: string, attr: string, value: string) => {
   document.head.querySelector(selector)?.setAttribute(attr, value);

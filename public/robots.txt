@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://damidus-portfolio.vercel.app/sitemap.xml
+Sitemap: https://damiduuofc.dev/sitemap.xml
