@@ -4,6 +4,12 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "damidus-portfolio.vercel.app" }],
+      "destination": "https://damiduuofc.dev/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "damidus-portfolio.vercel.app" }],
       "destination": "https://damiduuofc.dev/:path*",
