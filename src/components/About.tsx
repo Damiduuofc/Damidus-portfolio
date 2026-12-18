@@ -398,7 +398,7 @@ const About = () => {
 
         <div className="about-copy">
           <p className="about-lead">
-            <Words text="Hello! I'm _Damidu Abeysinghe_, an Information Systems undergraduate at General Sir John Kotelawala Defence University." />
+            <Words text="Hello! I'm _Damidu Abeysinghe_, an Information Systems undergraduate at General Sir John Kotelawala Defence University. I publish my research as _DDT Abeysinghe_." />
           </p>
           {COPY.map((t) => (
             <p key={t.slice(0, 12)}>
