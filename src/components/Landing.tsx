@@ -57,27 +57,24 @@ function animateCharacter(section: HTMLElement) {
 
       if (!full) return;
 
-      if (mobile) {
-        gsap.timeline({
-          defaults: { ease: "none" },
-          scrollTrigger: { trigger: section, start: "top top", end: "bottom top", scrub: true },
-        })
-          .to(".landing-intro", { yPercent: -18, opacity: 0.3, duration: 0.4 }, 0)
-          .to(".landing-character-halo", { rotation: 95, scale: 1.55, duration: 0.75 }, 0)
-          .to(".landing-character", { yPercent: -8, scale: 0.76, opacity: 0, duration: 0.6 }, 0.1)
-          .to(".landing-info", { yPercent: -10, scale: 1.1, duration: 0.6 }, 0)
-          .to(".landing-info", { opacity: 0, duration: 0.3 }, 0.7);
-        return;
-      }
-
-      // Sink and fade as the hero leaves the screen
-      gsap.to(".landing-character-scroll", {
-        y: 120,
-        scale: 0.94,
-        autoAlpha: 0.2,
-        ease: "none",
+      // Let the portrait linger as the two text blocks recede.
+      gsap.timeline({
+        defaults: { ease: "sine.inOut" },
         scrollTrigger: { trigger: section, start: "top top", end: "bottom top", scrub: true },
-      });
+      })
+        .to(".landing-intro", {
+          yPercent: mobile ? -12 : 16, xPercent: mobile ? 0 : -7,
+          opacity: 0, duration: 0.51,
+        }, 0)
+        .to(".landing-info", {
+          xPercent: mobile ? 0 : 7, yPercent: mobile ? -8 : 16,
+          opacity: 0, duration: mobile ? 0.53 : 0.51,
+        }, mobile ? 0.17 : 0)
+        .to(".landing-character-halo", { rotation: 65, scale: 1.35, duration: 0.72 }, 0)
+        .to(".landing-character-scroll", {
+          yPercent: mobile ? 12 : 24, scale: 0.78, autoAlpha: 0, duration: 0.72,
+        }, 0.06)
+        .to(".landing-character-halo", { autoAlpha: 0, duration: 0.44 }, 0.56);
 
     }
   );

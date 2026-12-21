@@ -358,3 +358,46 @@
   from { transform: translateY(-7px) rotate(-6deg); }
   to { transform: translateY(7px) rotate(6deg); }
 }
+
+.about-horizon {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-horizon {
+    display: grid;
+    justify-items: center;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 100vw;
+    margin-left: -50vw;
+    height: 36svh;
+    opacity: 0;
+    pointer-events: none;
+    clip-path: inset(-48px 0 0);
+  }
+  .about-horizon::before {
+    content: "";
+    position: absolute;
+    width: 132%;
+    height: 84svh;
+    border-radius: 50%;
+    border-top: 1px solid #e0ccff;
+    box-shadow: 0 -6px 28px #b380ff66, inset 0 8px 42px #b380ff55;
+    background: linear-gradient(#251733, var(--backgroundColor) 26%);
+    mask-image: linear-gradient(to bottom, black 0%, transparent 40%);
+  }
+  .about-horizon i {
+    position: absolute;
+    top: -0.7em;
+    width: 1.4em;
+    line-height: 1.4;
+    border-radius: 50%;
+    background: var(--backgroundColor);
+    color: #e1fa97;
+    font-size: clamp(24px, 2.5vw, 40px);
+    font-style: normal;
+    text-align: center;
+  }
+}

@@ -111,8 +111,12 @@ export default function WhatIDo() {
     const root = section.current!;
     const panels = Array.from(root.querySelectorAll(".stack-group"));
     const media = gsap.matchMedia();
-    // Leave touch scrolling and momentum to the browser.
-    media.add("(min-height: 560px) and (width > 900px) and (pointer: fine)", () => {
+    media.add({
+      fits: "(min-height: 560px) and (min-width: 320px)",
+      compact: "(max-width: 900px), (pointer: coarse)",
+    }, ({ conditions }) => {
+      if (!conditions?.fits) return;
+      const mobile = conditions.compact;
       root.classList.add("stack-story");
       const story = gsap.timeline({ paused: true });
       // Each handoff shares a time window so the headings pass in one motion.
@@ -146,10 +150,11 @@ export default function WhatIDo() {
         trigger: root,
         start: "top top",
         pin: true,
-        end: () => "+=" + root.clientHeight * panels.length,
+        end: () => "+=" + root.clientHeight * panels.length * (mobile ? 0.72 : 1),
         anticipatePin: 1,
         animation: story,
-        scrub: 0.38,
+        // Follow native momentum continuously, including mid-swipe reversals.
+        scrub: mobile ? 0.22 : 0.38,
       });
       return () => {
         root.classList.remove("stack-story");

@@ -566,3 +566,9 @@ h2.landing-info-h2 {
     mask-image: linear-gradient(black 85%, transparent);
   }
 }
+
+@media (min-width: 601px) and (prefers-reduced-motion: no-preference) {
+  .landing-character-scroll {
+    mask-image: linear-gradient(black 85%, transparent);
+  }
+}

@@ -190,9 +190,22 @@ const About = () => {
           });
         };
         hold([stage], track, travel);
+        // The arc crosses the seam while the first words and icons enter.
+        gsap.timeline({
+          scrollTrigger: { trigger: track, start: "top bottom", end: "top top", scrub: true },
+        })
+          .fromTo(".about-horizon", { opacity: 0, scaleX: 0.62 },
+            { opacity: 1, scaleX: 1, duration: 0.44, ease: "sine.out" }, 0)
+          .to(".about-horizon", { opacity: 0, scaleX: 1.25, duration: 0.48, ease: "sine.in" }, 0.52)
+          .fromTo(".about-horizon i", { rotation: -90, scale: 0.5 },
+            { rotation: 90, scale: 1.15, duration: 1, ease: "sine.inOut" }, 0)
+          .from(".about-stage .about-story-label", { opacity: 0, y: 22, duration: 0.34 }, 0.43)
+          .from(".about-statement", { opacity: 0, scale: 0.93, y: 36, duration: 0.49 }, 0.4)
+          .from(".about-stage .about-float", { opacity: 0, duration: 0.34, stagger: 0.12 }, 0.14);
+
         gsap.timeline({
           scrollTrigger: {
-            trigger: track, start: "top 28%", end: () => "+=" + (travel() + stage.offsetHeight * 0.18),
+            trigger: track, start: "top 48%", end: () => "+=" + (travel() + stage.offsetHeight * 0.38),
             scrub, invalidateOnRefresh: true,
           },
         })
@@ -262,6 +275,7 @@ const About = () => {
     <section className="about-section" id="about" ref={sectionRef}>
       <div className="about-glow" aria-hidden="true" />
 
+      <div className="about-horizon" aria-hidden="true"><i>✳</i></div>
       <div className="about-story">
         <div className="about-stage">
           {["code", "spark", "laptop", "smile"].map((icon) => (
