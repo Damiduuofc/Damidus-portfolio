@@ -25,7 +25,9 @@ function useMarquee() {
       : SPEED;
     let offset = 0;
     let lapWidth = track.scrollWidth / 2;
-    let paused = false;
+    let hovered = false;
+    let keyboardFocused = false;
+    let selected: HTMLElement | null = null;
     let visible = false;
     let frame = 0;
     let last = 0;
@@ -34,7 +36,7 @@ function useMarquee() {
       // Clamp so a backgrounded tab doesn't jump the strip when it comes back
       const dt = Math.min(now - last, 50) / 1000;
       last = now;
-      if (!paused) {
+      if (!hovered && !keyboardFocused && !selected) {
         offset = (offset + speed * dt) % lapWidth;
         track.style.transform = `translate3d(${-Math.round(offset)}px, 0, 0)`;
       }
@@ -63,23 +65,39 @@ function useMarquee() {
     });
     ro.observe(track);
 
-    const pause = () => (paused = true);
-    const resume = () => (paused = marquee.matches(":hover, :focus-within"));
-    // Focus has not moved to the next element yet during focusout
-    const resumeAfterBlur = () => requestAnimationFrame(resume);
-    marquee.addEventListener("pointerenter", pause);
-    marquee.addEventListener("pointerleave", resume);
-    marquee.addEventListener("focusin", pause);
-    marquee.addEventListener("focusout", resumeAfterBlur);
+    // Touch browsers can keep :hover and focus after the finger lifts.
+    const onHover = (event: PointerEvent) => {
+      hovered = event.pointerType === "mouse" && event.type === "pointerenter";
+    };
+    const onFocus = (event: FocusEvent) => {
+      keyboardFocused = event.type === "focusin" &&
+        event.target instanceof Element && event.target.matches(":focus-visible");
+    };
+    const onClick = (event: MouseEvent) => {
+      const card = event.target instanceof Element
+        ? event.target.closest<HTMLElement>(".vol-card")
+        : null;
+      const touch = event instanceof PointerEvent
+        ? event.pointerType === "touch"
+        : window.matchMedia("(hover: none)").matches;
+      selected?.classList.remove("is-selected");
+      selected = touch && card && marquee.contains(card) && card !== selected ? card : null;
+      selected?.classList.add("is-selected");
+    };
+    const controller = new AbortController();
+    const { signal } = controller;
+    marquee.addEventListener("pointerenter", onHover, { signal });
+    marquee.addEventListener("pointerleave", onHover, { signal });
+    marquee.addEventListener("focusin", onFocus, { signal });
+    marquee.addEventListener("focusout", onFocus, { signal });
+    document.addEventListener("click", onClick, { signal });
 
     return () => {
       stop();
       io.disconnect();
       ro.disconnect();
-      marquee.removeEventListener("pointerenter", pause);
-      marquee.removeEventListener("pointerleave", resume);
-      marquee.removeEventListener("focusin", pause);
-      marquee.removeEventListener("focusout", resumeAfterBlur);
+      controller.abort();
+      selected?.classList.remove("is-selected");
     };
   }, []);
 

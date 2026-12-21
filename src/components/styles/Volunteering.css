@@ -136,13 +136,23 @@
   color: var(--volMuted);
 }
 
+@media (hover: hover) {
+  .vol-card:hover img {
+    opacity: 0.12;
+  }
+  .vol-card:hover .vol-details {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* No lift on hover: moving the hovered card let the cursor slip off its edge and
    re-enter, so the card bounced in place */
-.vol-card:hover img,
+.vol-card.is-selected img,
 .vol-card:focus-visible img {
   opacity: 0.12;
 }
-.vol-card:hover .vol-details,
+.vol-card.is-selected .vol-details,
 .vol-card:focus-visible .vol-details {
   opacity: 1;
   transform: translateY(0);

@@ -44,7 +44,7 @@ const PILLARS = [
   },
 ];
 
-const BAND = ["Research", "Hackathons", "Leadership", "Teamwork", "Innovation", "Design"];
+const BAND = ["Research", "Hackathons", "Coding", "Design", "Teamwork", "Innovation"];
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
