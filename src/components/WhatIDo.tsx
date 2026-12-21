@@ -126,11 +126,26 @@ export default function WhatIDo() {
       }
       const story = gsap.timeline({ paused: true });
       // Each handoff shares a time window so the headings pass in one motion.
-      story.from(panels[0].querySelectorAll("li"), {
+      if (!mobile) story.from(panels[0].querySelectorAll("li"), {
         y: 22, opacity: 0, stagger: 0.05, duration: 0.5, ease: "power2.out",
       });
       panels.slice(1).forEach((next, index) => {
         const current = panels[index];
+        if (mobile) {
+          // One continuous handoff per scroll interval. Keep the icons together
+          // so a fast swipe only has to move two lists at a time.
+          const slide = { duration: 1, ease: "sine.inOut" };
+          story
+            .to(current.querySelector("h3"), { ...slide, yPercent: -105 }, index)
+            .from(next.querySelector("h3"), { ...slide, yPercent: 105 }, index)
+            .to(current.querySelectorAll("p, ul"), {
+              y: -20, opacity: 0, duration: 0.48, ease: "sine.inOut",
+            }, index)
+            .from(next.querySelectorAll("p, ul"), {
+              y: 20, opacity: 0, duration: 0.52, ease: "sine.inOut",
+            }, index + 0.48);
+          return;
+        }
         const at = 1.25 + index * 2;
         const slide = { duration: 1, ease: "sine.inOut" };
         story
@@ -150,7 +165,7 @@ export default function WhatIDo() {
           }, at + 0.6);
       });
       story.to(".stack-progress", {
-        scaleX: 1, ease: "none", duration: story.duration() + 0.55,
+        scaleX: 1, ease: "none", duration: story.duration() + (mobile ? 0 : 0.55),
       }, 0);
       ScrollTrigger.create({
         trigger: mobile ? track : root,
@@ -160,7 +175,7 @@ export default function WhatIDo() {
         anticipatePin: mobile ? 0 : 1,
         animation: story,
         // Follow native momentum continuously, including mid-swipe reversals.
-        scrub: mobile ? 0.42 : 0.38,
+        scrub: mobile ? 0.14 : 0.38,
       });
       return () => {
         track.classList.remove("stack-sticky");
