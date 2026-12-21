@@ -118,6 +118,12 @@ export default function WhatIDo() {
       if (!conditions?.fits) return;
       const mobile = conditions.compact;
       root.classList.add("stack-story");
+      const track = root.parentElement!;
+      // Native sticky positioning stays in sync with compositor scrolling on touch.
+      if (mobile) {
+        track.classList.add("stack-sticky");
+        track.style.height = (100 + 72 * panels.length) + "svh";
+      }
       const story = gsap.timeline({ paused: true });
       // Each handoff shares a time window so the headings pass in one motion.
       story.from(panels[0].querySelectorAll("li"), {
@@ -147,43 +153,47 @@ export default function WhatIDo() {
         scaleX: 1, ease: "none", duration: story.duration() + 0.55,
       }, 0);
       ScrollTrigger.create({
-        trigger: root,
+        trigger: mobile ? track : root,
         start: "top top",
-        pin: true,
-        end: () => "+=" + root.clientHeight * panels.length * (mobile ? 0.72 : 1),
-        anticipatePin: 1,
+        pin: !mobile,
+        end: () => "+=" + (mobile ? track.clientHeight - root.clientHeight : root.clientHeight * panels.length),
+        anticipatePin: mobile ? 0 : 1,
         animation: story,
         // Follow native momentum continuously, including mid-swipe reversals.
-        scrub: mobile ? 0.22 : 0.38,
+        scrub: mobile ? 0.42 : 0.38,
       });
       return () => {
+        track.classList.remove("stack-sticky");
+        track.style.removeProperty("height");
         root.classList.remove("stack-story");
       };
     });
   }, { scope: section, dependencies: [isLoading, reduced], revertOnUpdate: true });
 
   return (
-    <section ref={section} className="whatIDO" aria-labelledby="what-title">
-      <h2 id="what-title">What I do</h2>
-      <div className="stack-scenes">
-        {groups.map(({ title, description, tools }) => (
-          <div className="stack-group" key={title}>
-            <div className="stack-heading"><h3>{title}</h3></div>
-            <p>{description}</p>
-            <ul className={tools.length === 6 ? "stack-services" : tools.length > 6 ? "stack-languages" : ""}>
-              {tools.map(([name, Logo, color]) => (
-                <li key={name}>
-                  {typeof Logo === "string"
-                    ? <img src={Logo} alt="" />
-                    : <Logo color={color} aria-hidden="true" />}
-                  {name}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-      <div className="stack-track" aria-hidden="true"><div className="stack-progress" /></div>
-    </section>
+    <div>
+      <section ref={section} className="whatIDO" aria-labelledby="what-title">
+        <h2 id="what-title">What I do</h2>
+        <div className="stack-scenes">
+          {groups.map(({ title, description, tools }) => (
+            <div className="stack-group" key={title}>
+              <div className="stack-heading"><h3>{title}</h3></div>
+              <p>{description}</p>
+              <ul className={tools.length === 6 ? "stack-services" : tools.length > 6 ? "stack-languages" : ""}>
+                {tools.map(([name, Logo, color]) => (
+                  <li key={name}>
+                    {typeof Logo === "string"
+                      ? <img src={Logo} alt="" />
+                      : <Logo color={color} aria-hidden="true" />}
+                    {name}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <div className="stack-track" aria-hidden="true"><div className="stack-progress" /></div>
+      </section>
+    </div>
   );
 }

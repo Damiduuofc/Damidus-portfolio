@@ -155,3 +155,8 @@
   .stack-story .stack-group h3 { font-size: min(15vw, 11svh); }
   .stack-story .stack-group p { margin-top: 12px; font-size: 16px; }
 }
+
+.stack-sticky > .whatIDO {
+  position: sticky;
+  top: 0;
+}
