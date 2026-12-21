@@ -105,3 +105,31 @@
     right: calc(50% - 58px);
   }
 }
+
+.photo-viewer figure:has(.viewer-thumbnails) > img {
+  max-height: calc(100dvh - 300px);
+}
+.viewer-thumbnails {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.viewer-thumbnails button {
+  background: none;
+  border: 0;
+  padding: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.viewer-thumbnails button[aria-pressed="true"] {
+  outline: 2px solid var(--accentColor);
+  outline-offset: 3px;
+}
+.viewer-thumbnails img {
+  display: block;
+  width: 48px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: inherit;
+  animation: none;
+}

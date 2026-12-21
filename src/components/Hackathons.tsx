@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { MdOutlineZoomOutMap } from "react-icons/md";
+import { MdOutlineZoomOutMap, MdOutlineEmojiEvents } from "react-icons/md";
 import "./styles/Hackathons.css";
 import PhotoViewer from "./PhotoViewer";
 import { hackathonData, HackathonPhoto } from "../util/hackathonData";
@@ -31,7 +31,12 @@ const Hackathons = () => {
             </aside>
 
             <div className="hack-body">
-              <h3 className="hack-title" data-reveal="up">{item.event}</h3>
+              <h3 className="hack-title" data-reveal="up">
+                {item.event}
+                <span className="hack-placement">
+                  <MdOutlineEmojiEvents aria-hidden="true" /> {item.result}
+                </span>
+              </h3>
               <p className="hack-fullname" data-reveal="up">{item.fullName}</p>
               <p className="hack-organizer" data-reveal="up">{item.organizer}</p>
 
@@ -67,12 +72,12 @@ const Hackathons = () => {
                     type="button"
                     className="hack-photo" data-reveal="image"
                     onClick={() => setViewer({ photos: item.photos, index: photoIndex })}
-                    aria-label={`View photo: ${photo.caption}`}
+                    aria-label={`View photo: ${photo.alt}`}
                     data-cursor="disable"
                   >
                     <img src={photo.src} alt={photo.alt} loading="lazy" />
                     <span className="hack-photo-caption">
-                      {photo.caption}
+                      {photoIndex === 0 ? `Team ${item.teamName}` : photo.caption}
                       <MdOutlineZoomOutMap />
                     </span>
                   </button>

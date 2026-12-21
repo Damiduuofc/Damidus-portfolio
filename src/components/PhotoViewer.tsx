@@ -12,6 +12,7 @@ export interface ViewerPhoto {
 
 interface PhotoViewerProps {
   photos: ViewerPhoto[];
+  showThumbnails?: boolean;
   index: number;
   onClose: () => void;
   onIndexChange: (index: number) => void;
@@ -19,7 +20,7 @@ interface PhotoViewerProps {
 
 // Full-screen photo viewer. Portalled to <body>: #smooth-content's transform
 // would otherwise trap a position: fixed overlay inside the scrolling page.
-const PhotoViewer = ({ photos, index, onClose, onIndexChange }: PhotoViewerProps) => {
+const PhotoViewer = ({ photos, showThumbnails, index, onClose, onIndexChange }: PhotoViewerProps) => {
   const touchStartX = useRef<number | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
 
@@ -104,6 +105,16 @@ const PhotoViewer = ({ photos, index, onClose, onIndexChange }: PhotoViewerProps
             </span>
           )}
         </figcaption>
+        {showThumbnails && hasMany && (
+          <div className="viewer-thumbnails">
+            {photos.map((photo, i) => (
+              <button key={photo.src} type="button" aria-label={photo.caption}
+                aria-pressed={i === index} onClick={() => onIndexChange(i)}>
+                <img src={photo.src} alt="" />
+              </button>
+            ))}
+          </div>
+        )}
       </figure>
 
       {hasMany && (

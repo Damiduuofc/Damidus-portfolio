@@ -332,3 +332,105 @@
     transform: none;
   }
 }
+
+.hack-placement {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .hackathons-section {
+    padding: 64px 0 24px;
+  }
+  .hack-header {
+    margin-bottom: 24px;
+  }
+  .hack-header h2 {
+    font-size: clamp(34px, 9vw, 48px);
+    letter-spacing: -.035em;
+  }
+  .hack-header h2 span {
+    display: block;
+  }
+  .hack-header p, .hack-aside, .hack-item::before {
+    display: none;
+  }
+  .hack-item {
+    padding: 0 0 28px;
+    grid-template-columns: minmax(0, 1fr);
+    border: 0;
+  }
+  .hack-body {
+    display: flex;
+    flex-direction: column;
+  }
+  .hack-gallery {
+    order: -1;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: auto 5px auto 5px;
+    gap: 6px;
+    margin: 0 0 22px;
+    overflow: visible;
+  }
+  .hack-gallery::before, .hack-gallery::after {
+    content: "";
+    grid-column: 1 / -1;
+    background: repeating-linear-gradient(90deg, #74697f 0 7px, transparent 7px 14px);
+    opacity: .6;
+  }
+  .hack-gallery::before {
+    grid-row: 2;
+  }
+  .hack-gallery::after {
+    grid-row: 4;
+  }
+  .hack-gallery .hack-photo {
+    min-width: 0;
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 4px;
+  }
+  .hack-gallery .hack-photo:first-child {
+    grid-area: 1 / 1 / 2 / -1;
+    aspect-ratio: 1.42;
+    border-radius: 18px;
+    margin-bottom: 6px;
+  }
+  .hack-photo img {
+    filter: none;
+  }
+  .hack-photo:not(:first-child) .hack-photo-caption {
+    display: none;
+  }
+  .hack-photo:first-child .hack-photo-caption {
+    padding: 44px 16px 14px;
+    font-size: 14px;
+    font-weight: 500;
+    background: linear-gradient(transparent, #090610df);
+  }
+  .hack-photo-caption svg {
+    font-size: 20px;
+  }
+  .hack-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: clamp(28px, 8vw, 38px);
+  }
+  .hack-placement {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--accentColor);
+    font-size: 14px;
+    letter-spacing: 0;
+  }
+  .hack-placement svg {
+    font-size: 21px;
+  }
+  .hack-description, .hack-team, .hack-tags {
+    margin-top: 18px;
+  }
+}

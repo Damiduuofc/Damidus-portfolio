@@ -15,6 +15,8 @@ export interface PublicationItem {
   paperId?: string;
   title: string;
   shortTitle?: string;
+  summary?: string;
+  review?: { identified: number; included: number };
   publisher: string;
   conferenceName: string;
   publicationDate: string;
@@ -46,7 +48,10 @@ export const publicationsData: PublicationItem[] = [
     paperId: "NPAIRC/SL/OP/172",
     title:
       "Artificial Intelligence-Based Violence and Suspicious Human Behaviour Detection in CCTV Surveillance Systems for Pre-Crime Analysis",
-    shortTitle: "AI CCTV Pre-Crime Surveillance",
+    shortTitle: "Can CCTV spot weapons and violence together?",
+    summary:
+      "None of the 15 studies we reviewed combined weapon detection and violence recognition in one system designed to run near the camera. We propose a way to do both on low-power hardware and address bias in historical data.",
+    review: { identified: 493, included: 15 },
     publisher: "National Police Academy Sri Lanka",
     conferenceName: "International Research Conference of National Police Academy Sri Lanka (NPAIRC)",
     publicationDate: "31 August 2026",
@@ -122,6 +127,16 @@ export const publicationsData: PublicationItem[] = [
         src: "/images/research/npairc-2026-proceedings.webp",
         alt: "The paper's abstract printed in the NPAIRC 2026 conference proceedings, paper NPAIRC/SL/OP/172",
         caption: "Published in the conference proceedings",
+      },
+      {
+        src: "/images/research/npairc-2026-portrait.jpg",
+        alt: "Damidu Abeysinghe standing in front of the blue NPAIRC 2026 backdrop",
+        caption: "NPAIRC 2026 at the National Police Academy",
+      },
+      {
+        src: "/images/research/npairc-2026-registration.jpg",
+        alt: "Conference bags, lanyards and certificates beside international flags",
+        caption: "NPAIRC 2026 registration desk",
       },
     ],
     bibtex: `@inproceedings{abeysinghe2026violence,
