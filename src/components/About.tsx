@@ -37,10 +37,12 @@ const Words = ({ text }: { text: string }) => (
 );
 
 const CHAPTERS = [
-  {
-    title: "Study & research", icon: "book", companion: "spark",
-    text: "I’m an undergraduate at *General Sir John Kotelawala Defence University.* I publish research as *DDT Abeysinghe.*",
-  },
+{
+  title: "Beyond the classroom",
+  icon: "book",
+  companion: "spark",
+  text: "I’m pursuing a *BSc (Hons) in Information Systems* at *KDU,* exploring how technology and research can solve real-world problems.",
+},
   {
     title: "Hackathons", icon: "idea", companion: "smile",
     text: "At *hackathons,* I work with teammates to turn ideas into apps. I enjoy *planning projects* and designing interfaces.",

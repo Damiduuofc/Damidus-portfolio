@@ -5,9 +5,9 @@ import { useGSAP } from "@gsap/react";
 import { useLoading } from "../context/LoadingProvider";
 import { useReducedMotion } from "framer-motion";
 import { FaJava } from "react-icons/fa";
-import { FiCloud, FiDatabase, FiHash, FiLink, FiRadio, FiServer, FiShield, FiSliders } from "react-icons/fi";
+import { FiCloud, FiDatabase, FiLink, FiRadio, FiServer } from "react-icons/fi";
 import { SiGnubash, SiNextdotjs, SiVite, SiTailwindcss, SiBootstrap, SiShadcnui,
-  SiLucide, SiThreedotjs, SiExpo, SiSocketdotio, SiJsonwebtokens, SiGit,
+  SiLucide, SiThreedotjs, SiExpo, SiSocketdotio, SiGit,
   SiGithub, SiGithubactions, SiVercel, SiCanva, SiCss, SiExpress, SiFigma, SiHtml5, SiJavascript, SiMongodb,
   SiMysql, SiNodedotjs, SiReact, SiTypescript } from "react-icons/si";
 import "./styles/WhatIDo.css";
@@ -58,16 +58,6 @@ const groups = [
       ["Socket.IO", SiSocketdotio, "#fff"],
       ["Real-time communication", FiRadio, "#ae8aff"],
       ["API integration", FiLink, "#ff846a"],
-    ],
-  },
-  {
-    title: "Security",
-    description: "I manage sign-ins, permissions and app configuration.",
-    tools: [
-      ["JWT authentication", SiJsonwebtokens, "#ea93ff"],
-      ["bcrypt", FiHash, "#68b9e0"],
-      ["Role-Based Access Control (RBAC)", FiShield, "#84ce62"],
-      ["Environment variable management", FiSliders, "#ae8aff"],
     ],
   },
   {
