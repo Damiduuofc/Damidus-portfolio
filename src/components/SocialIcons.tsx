@@ -23,13 +23,22 @@ const SocialIcons = () => {
 
     let frame = 0;
     const updatePosition = () => {
+      frame = 0;
+      let moving = false;
       items.forEach((item) => {
+        if (item.currentX === item.targetX && item.currentY === item.targetY) return;
         item.currentX += (item.targetX - item.currentX) * 0.1;
         item.currentY += (item.targetY - item.currentY) * 0.1;
+        if (Math.hypot(item.targetX - item.currentX, item.targetY - item.currentY) < 0.05) {
+          item.currentX = item.targetX;
+          item.currentY = item.targetY;
+        } else {
+          moving = true;
+        }
         item.link.style.setProperty("--siLeft", `calc(50% + ${item.currentX}px)`);
         item.link.style.setProperty("--siTop", `calc(50% + ${item.currentY}px)`);
       });
-      frame = requestAnimationFrame(updatePosition);
+      if (moving) frame = requestAnimationFrame(updatePosition);
     };
 
     const onMouseMove = (e: MouseEvent) => {
@@ -47,10 +56,10 @@ const SocialIcons = () => {
           item.targetY = 0;
         }
       });
+      if (!frame) frame = requestAnimationFrame(updatePosition);
     };
 
     document.addEventListener("mousemove", onMouseMove);
-    updatePosition();
 
     return () => {
       document.removeEventListener("mousemove", onMouseMove);

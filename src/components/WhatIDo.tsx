@@ -110,26 +110,32 @@ export default function WhatIDo() {
     const root = section.current!;
     const panels = Array.from(root.querySelectorAll(".stack-group"));
     const media = gsap.matchMedia();
-    media.add("(min-height: 640px) and (min-width: 901px) and (pointer: fine)", () => {
+    media.add({
+      fits: "(min-height: 560px) and (min-width: 320px)",
+      compact: "(max-width: 900px), (pointer: coarse)",
+    }, ({ conditions }) => {
+      if (!conditions?.fits) return;
+      const mobile = conditions.compact;
       root.classList.add("stack-story");
       const story = gsap.timeline({
         scrollTrigger: {
           trigger: root,
           start: "top top",
           pin: true,
-          end: () => "+=" + window.innerHeight * panels.length,
-          scrub: 0.38,
+          // Measure the stable 100svh stage so toolbar movement won't change the pace.
+          end: () => "+=" + root.clientHeight * panels.length * (mobile ? 0.62 : 1),
+          scrub: mobile ? true : 0.38,
           anticipatePin: 1,
         },
       });
       // Each handoff shares a time window so the headings pass in one motion.
-      story.from(panels[0].querySelectorAll("li"), {
+      if (!mobile) story.from(panels[0].querySelectorAll("li"), {
         y: 22, opacity: 0, stagger: 0.05, duration: 0.5, ease: "power2.out",
       });
       panels.slice(1).forEach((next, index) => {
         const current = panels[index];
         const at = 1.25 + index * 2;
-        const slide = { duration: 1, ease: "sine.inOut" };
+        const slide = { duration: mobile ? 0.85 : 1, ease: "sine.inOut" };
         story
           .to(current.querySelectorAll("li"), {
             y: -26, opacity: 0, scale: 0.92, duration: 0.55, stagger: { amount: 0.16 }, ease: "sine.inOut",
@@ -141,10 +147,10 @@ export default function WhatIDo() {
           .from(next.querySelector("h3"), { ...slide, yPercent: 105 }, at)
           .from(next.querySelector("p"), {
             y: 28, opacity: 0, duration: 0.65, ease: "sine.out",
-          }, at + 0.55)
+          }, at + (mobile ? 0.43 : 0.55))
           .from(next.querySelectorAll("li"), {
             y: 36, opacity: 0, scale: 0.9, stagger: { amount: 0.24 }, duration: 0.5, ease: "power2.out",
-          }, at + 0.6);
+          }, at + (mobile ? 0.48 : 0.6));
       });
       story.to(".stack-progress", {
         scaleX: 1, ease: "none", duration: story.duration() + 0.55,

@@ -2,10 +2,9 @@ import { useEffect, useRef } from "react";
 import "./styles/Volunteering.css";
 import { volunteeringData } from "../util/volunteeringData";
 
-// One "lap" of the loop holds the list twice so it always overflows wide screens;
-// the track renders two laps and slides by exactly one for a seamless loop.
-const lap = [...volunteeringData, ...volunteeringData];
-
+// Five cards including gaps span 1320px, wider than the 1300px container.
+const cards = [...volunteeringData, ...volunteeringData];
+const RESUME_MS = 400;
 const SPEED = 60;
 const REDUCED_SPEED = 15;
 
@@ -25,26 +24,55 @@ function useMarquee() {
     let keyboardFocused = false;
     let selected: HTMLElement | null = null;
     let animation: Animation | undefined;
-    let resumeTimer = 0;
+    let rampFrame = 0;
+    let visible = false;
 
     const syncPlayback = () => {
-      window.clearTimeout(resumeTimer);
       if (!animation) return;
-      if (hovered || keyboardFocused || selected) {
-        const time = animation.currentTime;
-        animation.pause();
-        animation.currentTime = time;
-      } else if (animation.playState === "paused") {
-        // Finish fading out the details before moving the logos again.
-        resumeTimer = window.setTimeout(() => animation?.play(), 260);
+      if (!visible || hovered || keyboardFocused || selected) {
+        cancelAnimationFrame(rampFrame);
+        rampFrame = 0;
+        if (animation.playState !== "paused") {
+          const time = animation.currentTime;
+          animation.pause();
+          animation.currentTime = time;
+        }
+        return;
       }
+      if (rampFrame || animation.playState !== "paused") return;
+
+      // Integrate a smoothstep velocity curve. Position and speed both
+      // match the linear animation when it takes over at the end of the ramp.
+      const timeline = animation;
+      const from = Number(timeline.currentTime);
+      const start = performance.now();
+      const accelerate = (now: number) => {
+        const t = Math.min(1, Math.max(0, (now - start) / RESUME_MS));
+        timeline.currentTime = from + RESUME_MS * t ** 3 * (1 - t / 2);
+        if (t < 1) {
+          rampFrame = requestAnimationFrame(accelerate);
+        } else {
+          rampFrame = 0;
+          // Anchor playback to this frame so play() cannot insert a hold frame.
+          timeline.startTime = start + RESUME_MS / 2 - from;
+        }
+      };
+      rampFrame = requestAnimationFrame(accelerate);
     };
+
+    const visibility = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      syncPlayback();
+    });
+    visibility.observe(marquee);
 
     // Keep one continuous timeline across hover, touch and keyboard pauses.
     const ro = new ResizeObserver(([entry]) => {
       const duration = entry.contentRect.width / 2 / speed * 1000;
       if (!duration || animation?.effect?.getTiming().duration === duration) return;
       const progress = animation?.effect?.getComputedTiming().progress ?? 0;
+      cancelAnimationFrame(rampFrame);
+      rampFrame = 0;
       animation?.cancel();
       animation = track.animate(
         [{ transform: "translate3d(0,0,0)" }, { transform: "translate3d(-50%,0,0)" }],
@@ -87,7 +115,8 @@ function useMarquee() {
     document.addEventListener("click", onClick, { signal });
 
     return () => {
-      window.clearTimeout(resumeTimer);
+      visibility.disconnect();
+      cancelAnimationFrame(rampFrame);
       animation?.cancel();
       ro.disconnect();
       controller.abort();
@@ -115,7 +144,7 @@ const Volunteering = () => {
 
       <div className="vol-marquee" data-cursor="disable" ref={marqueeRef}>
         <ul className="vol-track" ref={trackRef}>
-          {[...lap, ...lap].map((org, index) => {
+          {cards.map((org, index) => {
             // Only the first copy is exposed to assistive tech and keyboard focus
             const isClone = index >= volunteeringData.length;
             return (

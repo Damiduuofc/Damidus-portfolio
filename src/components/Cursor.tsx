@@ -23,21 +23,27 @@ const Cursor = () => {
     const onMove = (e: MouseEvent) => {
       mousePos.x = e.clientX;
       mousePos.y = e.clientY;
+      if (!frame && !hover) frame = requestAnimationFrame(loop);
     };
     document.addEventListener("mousemove", onMove);
 
     let frame = 0;
     const loop = () => {
+      frame = 0;
       if (!hover) {
         const delay = 6;
         cursorPos.x += (mousePos.x - cursorPos.x) / delay;
         cursorPos.y += (mousePos.y - cursorPos.y) / delay;
+        if (Math.hypot(mousePos.x - cursorPos.x, mousePos.y - cursorPos.y) > 0.1) {
+          frame = requestAnimationFrame(loop);
+        } else {
+          cursorPos.x = mousePos.x;
+          cursorPos.y = mousePos.y;
+        }
         toX(cursorPos.x);
         toY(cursorPos.y);
       }
-      frame = requestAnimationFrame(loop);
     };
-    frame = requestAnimationFrame(loop);
 
     // Delegated, so elements rendered after mount still affect the cursor
     const onOver = (e: MouseEvent) => {
