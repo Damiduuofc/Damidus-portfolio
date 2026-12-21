@@ -1,4 +1,5 @@
-import { MouseEvent, useRef, useId } from "react";
+import ProjectBanner from "./ProjectBanner";
+import { useRef, useId } from "react";
 import type { IconType } from "react-icons";
 import { FaCube, FaDatabase, FaGamepad, FaJava, FaUsers, FaProjectDiagram } from "react-icons/fa";
 import {
@@ -38,19 +39,9 @@ const toolIcons: Record<string, [IconType, string]> = {
 
 type ProjectCardProps = {
   project: WorkItem;
-  index: number;
-  hidden?: boolean;
-  withDetails?: boolean;
 };
 
-// Track the pointer so the card's spotlight glow follows it
-const handleMove = (e: MouseEvent<HTMLElement>) => {
-  const rect = e.currentTarget.getBoundingClientRect();
-  e.currentTarget.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-  e.currentTarget.style.setProperty("--my", `${e.clientY - rect.top}px`);
-};
-
-const ProjectCard = ({ project, index, hidden, withDetails }: ProjectCardProps) => {
+const ProjectCard = ({ project }: ProjectCardProps) => {
   const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const tools = project.tools
@@ -63,69 +54,32 @@ const ProjectCard = ({ project, index, hidden, withDetails }: ProjectCardProps) 
         const [Icon, color] = toolIcons[tool] ?? [];
         return (
           <li key={tool}>
-            {withDetails && Icon && <Icon size={16} color={color} aria-hidden="true" />}
+            {Icon && <Icon size={16} color={color} aria-hidden="true" />}
             {tool}
           </li>
         );
       })}
     </ul>
   );
-  const number = String(index + 1).padStart(2, "0");
-
-  const Wrapper = !withDetails && project.link ? "a" : "div";
-  const linkProps = !withDetails && project.link
-    ? {
-        href: project.link,
-        target: "_blank",
-        rel: "noopener noreferrer",
-        tabIndex: hidden ? -1 : undefined,
-      }
-    : {};
-
   return (
-    <article
-      className="pcard"
-      onMouseMove={handleMove}
-      aria-hidden={hidden || undefined}
-    >
-      <Wrapper className="pcard-link" data-cursor="disable" {...linkProps}>
-        <div className="pcard-media">
-          <img
-            src={project.image}
-            alt={project.alt || project.title}
-            width={project.width}
-            height={project.height}
-            loading="lazy"
-            decoding="async"
-          />
-          <span className="pcard-badge">{project.category}</span>
-          <span className="pcard-num">{number}</span>
-        </div>
-
+    <article className="pcard">
+      <div className="pcard-link" data-cursor="disable">
+        <ProjectBanner project={project} />
         <div className="pcard-body">
-          <h3 className="pcard-title">{project.title}</h3>
-          {!withDetails && tags}
-        </div>
-
-        {(withDetails || project.link) && (
-          <div className="pcard-footer">
-            <span>{withDetails ? "View details" : "View project"}</span>
-            <span className="pcard-arrow" aria-hidden="true">
-              <MdArrowOutward />
-            </span>
+          <div>
+            <span>{project.category}</span>
+            <h2>{project.title}</h2>
           </div>
-        )}
-        {withDetails && (
-          <button
-            type="button"
-            className="pcard-trigger"
-            aria-label={`View details for ${project.title}`}
-            aria-haspopup="dialog"
-            onClick={() => dialog.current?.showModal()}
-          />
-        )}
-      </Wrapper>
-      {withDetails && (
+          <MdArrowOutward aria-hidden="true" />
+        </div>
+        <button
+          type="button"
+          className="pcard-trigger"
+          aria-label={`View details for ${project.title}`}
+          aria-haspopup="dialog"
+          onClick={() => dialog.current?.showModal()}
+        />
+      </div>
         <dialog
           ref={dialog}
           className="project-dialog"
@@ -158,7 +112,6 @@ const ProjectCard = ({ project, index, hidden, withDetails }: ProjectCardProps) 
             </div>
           </div>
         </dialog>
-      )}
     </article>
   );
 };

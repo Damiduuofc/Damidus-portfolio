@@ -52,7 +52,6 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  /* Moved by Volunteering.tsx in whole-pixel steps */
   will-change: transform;
 }
 
@@ -82,13 +81,13 @@
   max-height: var(--volLogoH);
   object-fit: contain;
   user-select: none;
-  transition: opacity 0.4s ease;
+  transition: opacity 0.25s ease;
 }
 .vol-card img.vol-logo-badge {
   max-height: calc(var(--volLogoH) * 1.35);
 }
 
-/* Hover / keyboard focus: details panel rises over the logo */
+/* Hover / keyboard focus: details fade in without shifting the card */
 .vol-details {
   position: absolute;
   inset: 0;
@@ -102,8 +101,7 @@
   border-radius: inherit;
   color: var(--textColor);
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+  transition: opacity 0.25s ease;
 }
 .vol-details h3 {
   margin: 0;
@@ -142,7 +140,6 @@
   }
   .vol-card:hover .vol-details {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
@@ -155,7 +152,6 @@
 .vol-card.is-selected .vol-details,
 .vol-card:focus-visible .vol-details {
   opacity: 1;
-  transform: translateY(0);
 }
 
 @media only screen and (max-width: 1400px) {

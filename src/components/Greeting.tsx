@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import * as T from "three";
 import { createRig } from "./ayubowanRig";
 
+const greetingMs = 4080;
+const restMs = 5000;
+
 export default function Greeting({ ready }: { ready: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [active, setActive] = useState(false);
@@ -27,7 +30,6 @@ export default function Greeting({ ready }: { ready: boolean }) {
     const portrait = new T.TextureLoader().load("/images/ayubowan.webp", () => {
       if (disposed) return;
       loaded = true;
-      start = performance.now() + 850;
       sync();
     });
     portrait.colorSpace = T.SRGBColorSpace;
@@ -45,10 +47,11 @@ export default function Greeting({ ready }: { ready: boolean }) {
     });
     resize.observe(view);
     let visible = false;
-    let start = performance.now() + 850;
+    let start = 0;
     let frame = 0;
     const draw = () => {
       const now = performance.now();
+      if (now - start >= greetingMs + restMs) start = now;
       pose((now - start) / 1000, now / 1000);
       renderer.render(scene, camera);
       frame = requestAnimationFrame(draw);
@@ -60,9 +63,10 @@ export default function Greeting({ ready }: { ready: boolean }) {
     };
     replay.current = () => {
       const now = performance.now();
-      if (now < start || now - start > 4080) start = now;
+      if (now < start || now - start >= greetingMs) start = now;
     };
     const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !visible) start = performance.now() + 850;
       visible = entry.isIntersecting;
       sync();
     });

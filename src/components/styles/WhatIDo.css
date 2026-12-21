@@ -1,114 +1,152 @@
 .whatIDO {
   position: relative;
   z-index: 9;
-  width: min(88%, 1320px);
-  margin: auto;
-  padding: clamp(80px, 10vw, 160px) 0;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: clamp(32px, 4svh, 56px);
+  padding: 96px 4%;
+  text-align: center;
 }
 .whatIDO :is(h2, h3, p, ul) {
   margin: 0;
 }
-.whatIDO header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  padding-bottom: 32px;
-  position: relative;
-  overflow: hidden;
-}
-.stack-line {
-  position: absolute;
-  inset: auto 0 0;
-  height: 2px;
-  background: var(--accentColor);
-}
-.stack-group ul {
-  position: relative;
-}
 .whatIDO h2 {
-  font-size: clamp(54px, 9vw, 140px);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.065em;
-}
-.whatIDO h2 span, .whatIDO header p {
   color: var(--accentColor);
+  font-size: clamp(18px, 2vw, 28px);
+  font-weight: 550;
+  letter-spacing: -0.03em;
 }
-.whatIDO header p {
-  font-size: clamp(12px, 1.4vw, 20px);
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  font-weight: 600;
+.stack-scenes {
+  display: grid;
+  width: 100%;
+  gap: 90px;
 }
 .stack-group {
-  display: grid;
-  grid-template-columns: 30% 1fr;
-  gap: 5%;
-  padding: clamp(32px, 4vw, 64px) 0;
-  border-bottom: 1px solid #ffffff36;
+  position: relative;
+  align-self: center;
+}
+.stack-group::before {
+  content: "";
+  position: absolute;
+  inset: -18% 0;
+  z-index: -1;
+  background: radial-gradient(ellipse closest-side, #9058ff20, transparent);
+  pointer-events: none;
 }
 .stack-group h3 {
-  font-size: clamp(28px, 3vw, 46px);
-  letter-spacing: -0.045em;
-  font-weight: 500;
+  font-size: min(16vw, 14svh, 148px);
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: -0.075em;
+  padding-right: .07em;
+  background: linear-gradient(165deg, white 38%, var(--accentColor) 68%);
+  background-clip: text;
+  color: transparent;
 }
 .stack-group p {
-  max-width: 34ch;
-  margin-top: 10px;
-  line-height: 1.65;
-  color: #c2bacb;
+  margin: 20px auto 0;
+  max-width: 32ch;
+  color: #c5c1ce;
+  font-size: clamp(18px, 2.2vw, 32px);
+  line-height: 1.32;
+  letter-spacing: -.03em;
+  text-wrap: balance;
 }
 .stack-group ul {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 10px;
-  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 2.5svh;
+  max-width: 800px;
+  margin-inline: auto;
+  --columns: 4;
+  justify-content: center;
+  margin-top: clamp(22px, 4svh, 60px);
   list-style: none;
+  padding: 0;
 }
 .stack-group li {
   display: grid;
-  place-items: center;
-  align-content: center;
-  gap: 14px;
-  min-height: clamp(116px, 10vw, 154px);
-  font-size: clamp(14px, 1.1vw, 17px);
-  font-weight: 500;
-  background: linear-gradient(145deg, #c2a4ff13, #c2a4ff06);
-  border: 1px solid #c2a4ff26;
-  border-radius: 16px;
+  justify-items: center;
+  align-content: start;
+  gap: 9px;
+  box-sizing: border-box;
+  padding-inline: 4px;
+  text-wrap: balance;
+  width: calc(100% / var(--columns));
+  font-size: clamp(12px, 2.2vw, 16px);
 }
 .stack-group :is(img, svg) {
-  display: block;
-  width: clamp(38px, 3.5vw, 54px);
+  width: min(8vw, 6svh, 56px);
   height: auto;
 }
-@media (max-width: 960px) {
-  .stack-group {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-  .stack-group p {
-    max-width: none;
-  }
+.stack-track {
+  display: none;
+}
+.whatIDO.stack-story {
+  height: 100svh;
+  box-sizing: border-box;
+  padding-block: 0;
+}
+.stack-story .stack-group {
+  align-self: start;
+  pointer-events: none;
+  grid-area: 1 / 1;
+}
+.stack-story .stack-track {
+  display: block;
+  width: min(42vw, 260px);
+  height: 3px;
+  background: #ffffff24;
+}
+.stack-progress {
+  height: 100%;
+  background: var(--accentColor);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.stack-story .stack-heading {
+  overflow: hidden;
+}
+.stack-story .stack-group::before {
+  display: none;
+}
+.stack-story .stack-scenes {
+  background: radial-gradient(ellipse closest-side, #9058ff20, transparent);
+}
+
+.stack-group .stack-services {
+  --columns: 3;
+}
+.stack-story .stack-group p {
+  min-height: 2.64em;
 }
 @media (max-width: 620px) {
-  .whatIDO {
-    width: var(--cWidth);
-  }
-  .whatIDO header {
-    padding-bottom: 20px;
-  }
-  .stack-group ul {
-    grid-template-columns: repeat(6, 1fr);
-    gap: 6px;
+  .stack-group ul:not(.stack-languages, .stack-services) {
+    --columns: 2;
   }
   .stack-group li {
-    grid-column: span 2;
-    min-height: 105px;
-    font-size: 13px;
+    overflow-wrap: anywhere;
   }
-  /* Balance the final four development tools across two rows. */
-  .stack-group li:nth-child(n + 7) {
-    grid-column: span 3;
+  .stack-story .stack-group p {
+    min-height: 3.96em;
+  }
+}
+
+/* Keep touch scrolling native, including when the browser toolbar resizes. */
+.whatIDO:not(.stack-story) .stack-scenes {
+  gap: clamp(64px, 11svh, 112px);
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .whatIDO:not(.stack-story) .stack-group > * {
+      animation: skill-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+    @keyframes skill-rise {
+      from { opacity: .3; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
   }
 }

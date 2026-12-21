@@ -1,0 +1,91 @@
+.project-banner {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  aspect-ratio: 1.85;
+  border-radius: clamp(18px, 2vw, 32px);
+  color: white;
+  background:
+    radial-gradient(ellipse at 76% 85%, var(--light), transparent 72%),
+    linear-gradient(125deg, var(--base) 27%, color-mix(in srgb, var(--base), var(--light) 68%));
+  box-shadow: inset 0 0 0 1px #ffffff21;
+}
+.project-banner::before {
+  content: "";
+  position: absolute;
+  width: 75%;
+  aspect-ratio: 1;
+  top: -25%;
+  right: -24%;
+  border-radius: 50%;
+  border: 1px solid #ffffff38;
+  box-shadow: 0 0 0 5cqw #ffffff09, 0 0 0 12cqw #ffffff08, 0 0 0 20cqw #ffffff07;
+}
+.banner-copy {
+  position: absolute;
+  inset: 0 auto 0 6%;
+  width: 39%;
+  display: grid;
+  align-content: center;
+  gap: 2cqw;
+}
+.banner-copy strong {
+  font-size: 8cqw;
+  line-height: .96;
+  letter-spacing: -.065em;
+  text-wrap: balance;
+}
+.banner-copy span {
+  font-size: max(11px, 2.45cqw);
+  line-height: 1.25;
+  font-weight: 500;
+  text-wrap: balance;
+}
+.banner-screen {
+  position: absolute;
+  width: 60%;
+  right: -7%;
+  top: 50%;
+  transform: translateY(-45%) rotate(-7deg);
+  padding: .55cqw;
+  background: #ffffff52;
+  border-radius: 1.9cqw;
+  box-shadow: 0 4cqw 6cqw #0005;
+}
+.banner-screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1.4cqw;
+}
+[data-art="3"] .banner-copy strong, [data-art="6"] .banner-copy strong {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-style: italic;
+}
+[data-art="4"] .banner-screen {
+  transform: translateY(-50%) rotate(8deg);
+  width: 66%;
+  right: -14%;
+}
+[data-art="5"] .banner-screen, [data-art="8"] .banner-screen {
+  transform: translateY(-44%) rotate(6deg);
+}
+[data-art="9"] .banner-copy strong {
+  font-weight: 900;
+  font-size: 7cqw;
+  text-transform: uppercase;
+  text-shadow: .4cqw .6cqw #12194a;
+}
+[data-art="9"]::before, [data-art="7"]::before, [data-art="5"]::before {
+  inset: 0;
+  width: 100%;
+  border-radius: 0;
+  background: radial-gradient(#fff3 .15cqw, transparent .2cqw) 0 0 / 2.6cqw 2.6cqw;
+  mask-image: linear-gradient(90deg, transparent 15%, black);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pcard .banner-screen { transition: scale .75s cubic-bezier(.2,.75,.2,1); }
+  .pcard:hover .banner-screen { scale: 1.045; }
+}

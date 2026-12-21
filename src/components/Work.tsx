@@ -1,6 +1,7 @@
+import ProjectBanner from "./ProjectBanner";
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { MdArrowOutward } from "react-icons/md";
+import { MdArrowForward, MdArrowOutward } from "react-icons/md";
 import { workData, type WorkItem } from "../util/Data";
 import "./styles/Work.css";
 
@@ -16,13 +17,16 @@ function ProjectRow({ projects, reverse = false }: { projects: WorkItem[]; rever
     let resumeAt = 0;
     const track = row.querySelector<HTMLElement>(".work-track")!;
     let animation: Animation | undefined;
-    const speed = 68;
+    const speed = reverse ? 48 : 54;
     let timer = 0;
     const update = () => {
       window.clearTimeout(timer);
       if (!animation) return;
       if (!visible || hovered || touching || row.matches(":focus-within")) {
+        // Hold the current frame instead of advancing to the pending pause frame.
+        const time = animation.currentTime;
         animation.pause();
+        if (time !== null) animation.currentTime = time;
         return;
       }
       const wait = resumeAt - performance.now();
@@ -30,7 +34,7 @@ function ProjectRow({ projects, reverse = false }: { projects: WorkItem[]; rever
         timer = window.setTimeout(update, wait);
         return;
       }
-      // Fold native swipe distance into the animation before resuming.
+      // Fold native keyboard scrolling into the animation before resuming.
       if (row.scrollLeft) {
         const time = Number(animation.currentTime);
         const duration = Number(animation.effect?.getTiming().duration);
@@ -41,13 +45,15 @@ function ProjectRow({ projects, reverse = false }: { projects: WorkItem[]; rever
       animation.play();
     };
     const measure = () => {
+      const width = track.getBoundingClientRect().width / 2;
+      const duration = width / speed * 1000;
+      if (!motion.matches && animation?.effect?.getTiming().duration === duration) return;
       const progress = animation?.effect?.getComputedTiming().progress ?? 0;
       animation?.cancel();
       if (motion.matches) {
         animation = undefined;
         return;
       }
-      const duration = track.getBoundingClientRect().width / 2 / speed * 1000;
       if (!duration) return;
       animation = track.animate(
         [{ transform: "translate3d(0,0,0)" }, { transform: "translate3d(-50%,0,0)" }],
@@ -70,16 +76,30 @@ function ProjectRow({ projects, reverse = false }: { projects: WorkItem[]; rever
     row.addEventListener("focusout", () => queueMicrotask(update), { signal });
     row.addEventListener("pointerenter", e => { hovered = e.pointerType === "mouse"; update(); }, { signal });
     row.addEventListener("pointerleave", () => { hovered = false; update(); }, { signal });
-    row.addEventListener("touchstart", () => {
-      touching = true;
-      update();
-      if (!animation) return;
-      // Give native scrolling room in both directions during a swipe.
-      const offset = row.getBoundingClientRect().left - track.getBoundingClientRect().left;
-      animation.currentTime = reverse ? Number(animation.effect?.getTiming().duration) - 0.01 : 0;
-      row.scrollLeft = offset;
-    }, { signal });
+    // Scrub the same timeline during horizontal swipes. Vertical page
+    // scrolling must not rebase the track onto rounded native scroll offsets.
+    let startX = 0;
+    let startY = 0;
+    let startTime = 0;
+    row.addEventListener("touchstart", e => {
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+    }, { signal, passive: true });
+    row.addEventListener("touchmove", e => {
+      if (!animation || e.touches.length !== 1) return;
+      const dx = e.touches[0].clientX - startX;
+      if (!touching) {
+        if (Math.abs(dx) < Math.max(6, Math.abs(e.touches[0].clientY - startY))) return;
+        touching = true;
+        update();
+        startTime = Number(animation.currentTime);
+      }
+      const duration = Number(animation.effect?.getTiming().duration);
+      const delta = dx * 1000 / speed;
+      animation.currentTime = (startTime + (reverse ? delta : -delta) + duration) % duration;
+    }, { signal, passive: true });
     const release = () => {
+      if (!touching) return;
       touching = false;
       resumeAt = performance.now() + 2000;
       update();
@@ -104,12 +124,10 @@ function ProjectRow({ projects, reverse = false }: { projects: WorkItem[]; rever
               <a key={project.id} className="work-cover" href={project.link}
                 target="_blank" rel="noopener noreferrer" tabIndex={clone ? -1 : 0}
                 aria-label={project.title} data-cursor="disable">
-                <img src={project.image} alt={project.alt ?? ""} loading="lazy" draggable={false} />
+                <ProjectBanner project={project} />
                 <div className="work-caption">
                   <h3>{project.title}</h3>
                   <small>{project.tools}</small>
-                  {!reverse && <p>{project.description}</p>}
-                  <span>{project.category}</span>
                 </div>
                 <div className="work-go" aria-hidden="true"><MdArrowOutward /></div>
               </a>
@@ -126,7 +144,7 @@ export default function Work() {
     <section className="work-section" id="work" aria-labelledby="work-title">
       <div className="work-header section-container" data-reveal="up">
         <h2 id="work-title">My <span>Work</span></h2>
-        <Link className="work-cta" to="/projects" data-cursor="disable">See All Projects</Link>
+        <Link className="work-cta" to="/projects" data-cursor="disable">All projects <MdArrowForward /></Link>
       </div>
       <ProjectRow projects={workData.slice(0, 4)} />
       <ProjectRow projects={workData.slice(4)} reverse />

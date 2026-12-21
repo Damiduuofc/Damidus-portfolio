@@ -24,8 +24,7 @@ const ProjectsPage = () => {
   );
 
   const visible = workData
-    .map((project, index) => ({ project, index }))
-    .filter(({ project }) => filter === ALL || project.category === filter);
+    .filter((project) => filter === ALL || project.category === filter);
 
   // Scrolls to the top of the page when the component mounts
   useEffect(() => {
@@ -74,13 +73,13 @@ const ProjectsPage = () => {
         </p>
 
         <div className="projects-grid" key={filter}>
-          {visible.map(({ project, index }, i) => (
+          {visible.map((project, i) => (
             <div
               className="projects-cell"
               key={project.id}
               style={{ animationDelay: `${i * 70}ms` }}
             >
-              <ProjectCard project={project} index={index} withDetails />
+              <ProjectCard project={project} />
             </div>
           ))}
         </div>
