@@ -154,10 +154,17 @@ function ConferencePhotos({ photos, paused, onOpen }: {
   paused: boolean;
   onOpen: (index: number) => void;
 }) {
+  const [mobile, setMobile] = useState(() => matchMedia("(max-width: 700px)").matches);
+  useEffect(() => {
+    const query = matchMedia("(max-width: 700px)");
+    const update = () => setMobile(query.matches);
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
   const [first, setFirst] = useState(0);
   const banner = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    if (paused || photos.length < 2 || !banner.current) return;
+    if (!mobile || paused || photos.length < 2 || !banner.current) return;
     let timer: number | undefined;
     const observer = new IntersectionObserver(([entry]) => {
       window.clearInterval(timer);
@@ -170,18 +177,18 @@ function ConferencePhotos({ photos, paused, onOpen }: {
       observer.disconnect();
       window.clearInterval(timer);
     };
-  }, [paused, photos.length]);
+  }, [mobile, paused, photos.length]);
 
   return (
     <div className="pub-photos">
-      {photos.slice(0, 2).map((_, slot) => {
-        const index = (first + slot) % photos.length;
+      {(mobile ? photos.slice(0, 2) : photos).map((_, slot) => {
+        const index = mobile ? (first + slot) % photos.length : slot;
         return (
           <button key={slot} ref={slot === 0 ? banner : null}
             type="button" className="pub-photo" data-reveal="image"
             onClick={() => onOpen(index)} data-cursor="disable"
             aria-label={`Open gallery of ${photos.length} photos: ${photos[index].caption}`}>
-            {photos.map((photo, i) => (
+            {photos.map((photo, i) => (mobile || i === index) && (
               <img key={photo.src} src={photo.src} alt={photo.alt} loading="lazy"
                 aria-hidden={i !== index} />
             ))}
