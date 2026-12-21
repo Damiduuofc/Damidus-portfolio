@@ -37,8 +37,3 @@ The site uses React, TypeScript, and Vite. [App.tsx](src/App.tsx) defines the ro
 
 The projects page builds its filters from the `category` field in `workData`. Reuse an existing category name to group a new project with similar work.
 
-## Credits and license
-
-This site builds on portfolio work by [Moncy Yohannan](https://www.moncy.dev/). The [Personal Portfolio License v1.0](LICENSE) allows study and limited use of small code excerpts for personal learning. Any permitted reuse requires clear credit to Moncy Yohannan and a link to the original source.
-
-The license prohibits copying the full site or design, redistribution, and commercial use. Tutorials, videos, or courses based on this exact project require permission. Original visual assets, including 3D models and textures, require separate permission.
