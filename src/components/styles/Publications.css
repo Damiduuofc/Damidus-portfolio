@@ -739,3 +739,11 @@ body:has(.paper-dialog[open]) {
   .pub-photo-caption svg { font-size: 18px; }
   .pub-photo:is(:hover, :focus-visible) .pub-photo-caption { opacity: 1; }
 }
+
+/* Keyboard navigation can reach a tile before its scroll reveal finishes. */
+@media (width > 700px) {
+  .pub-photos .pub-photo:focus-visible {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

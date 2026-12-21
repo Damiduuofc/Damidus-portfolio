@@ -128,9 +128,6 @@
   .stack-group li {
     overflow-wrap: anywhere;
   }
-  .stack-story .stack-group p {
-    min-height: 3.96em;
-  }
 }
 
 /* Keep touch scrolling native, including when the browser toolbar resizes. */

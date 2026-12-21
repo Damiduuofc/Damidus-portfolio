@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import "./styles/Publications.css";
 import { publicationsData, type PublicationItem } from "../util/publicationData";
+import { gsap } from "gsap";
+import { useGSAP } from "@gsap/react";
+import { useLoading } from "../context/LoadingProvider";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MdAdd, MdArrowForward, MdArrowOutward, MdCheck, MdClose, MdContentCopy, MdOutlineZoomOutMap } from "react-icons/md";
 import PhotoViewer, { ViewerPhoto } from "./PhotoViewer";
@@ -161,6 +164,30 @@ function ConferencePhotos({ photos, paused, onOpen }: {
     query.addEventListener("change", update);
     return () => query.removeEventListener("change", update);
   }, []);
+  const grid = useRef<HTMLDivElement>(null);
+  const { isLoading } = useLoading();
+  useGSAP(() => {
+    if (isLoading || mobile || !grid.current) return;
+    const container = grid.current;
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.from(container.querySelectorAll(".pub-photo"), {
+        opacity: 0,
+        y: 42,
+        scale: 0.94,
+        ease: "power2.out",
+        duration: 1,
+        stagger: 0.56,
+        scrollTrigger: {
+          trigger: container,
+          start: "top 94%",
+          end: "top 40%",
+          scrub: 0.32,
+        },
+      });
+    });
+  }, { scope: grid, dependencies: [isLoading, mobile], revertOnUpdate: true });
+
   const [first, setFirst] = useState(0);
   const banner = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -180,12 +207,12 @@ function ConferencePhotos({ photos, paused, onOpen }: {
   }, [mobile, paused, photos.length]);
 
   return (
-    <div className="pub-photos">
+    <div className="pub-photos" ref={grid}>
       {(mobile ? photos.slice(0, 2) : photos).map((_, slot) => {
         const index = mobile ? (first + slot) % photos.length : slot;
         return (
-          <button key={slot} ref={slot === 0 ? banner : null}
-            type="button" className="pub-photo" data-reveal="image"
+          <button key={mobile ? `slide-${slot}` : photos[index].src} ref={slot === 0 ? banner : null}
+            type="button" className="pub-photo" data-reveal={mobile ? "image" : undefined}
             onClick={() => onOpen(index)} data-cursor="disable"
             aria-label={`Open gallery of ${photos.length} photos: ${photos[index].caption}`}>
             {photos.map((photo, i) => (mobile || i === index) && (

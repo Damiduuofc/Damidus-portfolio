@@ -111,128 +111,47 @@ export default function WhatIDo() {
     const root = section.current!;
     const panels = Array.from(root.querySelectorAll(".stack-group"));
     const media = gsap.matchMedia();
-    media.add({
-      fits: "(min-height: 560px) and (min-width: 320px)",
-      compact: "(max-width: 900px), (pointer: coarse)",
-    }, ({ conditions }) => {
-      if (!conditions?.fits) return;
-      const mobile = conditions.compact;
+    // Leave touch scrolling and momentum to the browser.
+    media.add("(min-height: 560px) and (width > 900px) and (pointer: fine)", () => {
       root.classList.add("stack-story");
-      const last = panels.length - 1;
       const story = gsap.timeline({ paused: true });
       // Each handoff shares a time window so the headings pass in one motion.
-      if (!mobile) story.from(panels[0].querySelectorAll("li"), {
+      story.from(panels[0].querySelectorAll("li"), {
         y: 22, opacity: 0, stagger: 0.05, duration: 0.5, ease: "power2.out",
       });
       panels.slice(1).forEach((next, index) => {
         const current = panels[index];
-        // On phones the animation spans the full swipe, without a pause at either end.
-        const at = (mobile ? 0 : 1.25) + index * 2;
-        const slide = { duration: mobile ? 1.6 : 1, ease: "sine.inOut" };
+        const at = 1.25 + index * 2;
+        const slide = { duration: 1, ease: "sine.inOut" };
         story
           .to(current.querySelectorAll("li"), {
-            y: -26, opacity: 0, scale: 0.92, duration: mobile ? 0.85 : 0.55, stagger: { amount: 0.16 }, ease: "sine.inOut",
+            y: -26, opacity: 0, scale: 0.92, duration: 0.55, stagger: { amount: 0.16 }, ease: "sine.inOut",
           }, at)
           .to(current.querySelector("p"), {
-            y: -24, opacity: 0, duration: mobile ? 0.85 : 0.55, ease: "sine.inOut",
+            y: -24, opacity: 0, duration: 0.55, ease: "sine.inOut",
           }, at + 0.08)
           .to(current.querySelector("h3"), { ...slide, yPercent: -105 }, at)
           .from(next.querySelector("h3"), { ...slide, yPercent: 105 }, at)
           .from(next.querySelector("p"), {
-            y: 28, opacity: 0, duration: mobile ? 1 : 0.65, ease: "sine.out",
-          }, at + (mobile ? 0.86 : 0.55))
+            y: 28, opacity: 0, duration: 0.65, ease: "sine.out",
+          }, at + 0.55)
           .from(next.querySelectorAll("li"), {
-            y: 36, opacity: 0, scale: 0.9, stagger: { amount: 0.24 }, duration: mobile ? 0.86 : 0.5, ease: mobile ? "sine.out" : "power2.out",
-          }, at + (mobile ? 0.9 : 0.6));
+            y: 36, opacity: 0, scale: 0.9, stagger: { amount: 0.24 }, duration: 0.5, ease: "power2.out",
+          }, at + 0.6);
       });
       story.to(".stack-progress", {
-        scaleX: 1, ease: "none", duration: mobile ? last * 2 : story.duration() + 0.55,
+        scaleX: 1, ease: "none", duration: story.duration() + 0.55,
       }, 0);
-      const events = new AbortController();
-      let glide: gsap.core.Tween | undefined;
-      let index = 0;
-      // Animate only the content on touch screens. Moving the page on every
-      // frame also moves the pin and can fight the browser's scroll momentum.
-      const trigger = ScrollTrigger.create({
+      ScrollTrigger.create({
         trigger: root,
         start: "top top",
         pin: true,
-        end: () => "+=" + root.clientHeight * panels.length * (mobile ? 0.62 : 1),
+        end: () => "+=" + root.clientHeight * panels.length,
         anticipatePin: 1,
-        animation: mobile ? undefined : story,
-        scrub: mobile ? false : 0.38,
-        onUpdate: mobile ? self => {
-          const next = Math.round(self.progress * last);
-          if (index === next) return;
-          index = next;
-          glide?.kill();
-          glide = gsap.to(story, {
-            progress: next / last,
-            duration: 0.56,
-            ease: "none", // Individual layers already have their own easing.
-          });
-        } : undefined,
+        animation: story,
+        scrub: 0.38,
       });
-      if (mobile) {
-        let origin: Touch | undefined;
-        let dragging = false;
-        let startPosition = 0;
-        let travel = 0;
-        let distance = 0;
-        const { signal } = events;
-
-        const settle = (cancelled: boolean) => {
-          origin = undefined;
-          if (!dragging) return;
-          dragging = false;
-          const step = cancelled || Math.abs(distance) < 36 ? 0 : Math.sign(distance);
-          index = gsap.utils.clamp(0, last, index + step);
-          // Commit the scroll position once, keeping the preview under the finger.
-          trigger.scroll(trigger.start + (trigger.end - trigger.start) * index / last);
-          ScrollTrigger.update();
-          const remaining = Math.abs(index - story.progress() * last);
-          glide = gsap.to(story, {
-            progress: index / last,
-            duration: 0.18 + 0.32 * Math.min(1, remaining),
-            ease: "power1.out",
-          });
-        };
-
-        root.addEventListener("touchstart", e => {
-          if (e.touches.length !== 1) return settle(true);
-          const y = trigger.scroll();
-          if (y < trigger.start - 1 || y > trigger.end + 1) return;
-          origin = e.touches[0];
-          travel = gsap.utils.clamp(180, 320, root.clientHeight * 0.34);
-        }, { passive: true, signal });
-
-        root.addEventListener("touchmove", e => {
-          if (!origin) return;
-          if (e.touches.length !== 1 || !e.cancelable) return settle(true);
-          const dy = origin.clientY - e.touches[0].clientY;
-          const dx = origin.clientX - e.touches[0].clientX;
-          if (!dragging) {
-            // Allow horizontal gestures and native scrolling out of the section.
-            const next = index + Math.sign(dy);
-            if (Math.abs(dx) > Math.abs(dy) || next < 0 || next > last) {
-              origin = undefined;
-              return;
-            }
-            glide?.kill();
-            startPosition = story.progress() * last;
-            dragging = true;
-          }
-          e.preventDefault();
-          distance = dy;
-          const position = gsap.utils.clamp(index - 1, index + 1, startPosition + dy / travel);
-          story.progress(gsap.utils.clamp(0, 1, position / last));
-        }, { passive: false, signal });
-        root.addEventListener("touchend", () => settle(false), { passive: true, signal });
-        root.addEventListener("touchcancel", () => settle(true), { passive: true, signal });
-      }
       return () => {
-        events.abort();
-        glide?.kill();
         root.classList.remove("stack-story");
       };
     });

@@ -15,37 +15,6 @@ import "./styles/About.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Headline, split into letters that flip up out of each line's mask.
-// The accent word gets the purple colour and a drawn underline.
-const HEADLINE: { word: string; accent?: boolean }[][] = [
-  [{ word: "Technology" }, { word: "is" }],
-  [{ word: "more" }, { word: "than" }, { word: "code.", accent: true }],
-];
-
-const INTRO =
-  "It's about understanding problems, bringing people together, and delivering solutions that make a difference.";
-
-const PILLARS = [
-  {
-    title: "Technology",
-    text: "Web, mobile and AI-powered products built from real requirements, not assumptions.",
-  },
-  {
-    title: "Project Management",
-    text: "Planning solutions, coordinating teams and keeping ideas moving toward delivery.",
-  },
-  {
-    title: "Digital Innovation",
-    text: "Exploring how emerging tech can solve real-world problems in practical ways.",
-  },
-  {
-    title: "User-Centred Design",
-    text: "Designing experiences around the people who actually use them.",
-  },
-];
-
-const BAND = ["Research", "Hackathons", "Coding", "Design", "Teamwork", "Innovation"];
-
 const ease = [0.16, 1, 0.3, 1] as const;
 
 // Splits copy into word spans for the scroll-read reveal.
@@ -66,12 +35,6 @@ const Words = ({ text }: { text: string }) => (
       })}
   </>
 );
-
-const COPY = [
-  "My interests go beyond software development — into understanding _business requirements_, planning solutions, coordinating teams, and turning ideas into practical digital products.",
-  "I've built web and mobile apps, information systems and AI-powered solutions, including _Care101_, a digital hospital management system that improves coordination between patients and healthcare providers.",
-  "Outside the classroom I take part in _research and hackathons_, sharpening my communication, leadership, teamwork and technical skills along the way.",
-];
 
 const CHAPTERS = [
   {
@@ -170,7 +133,7 @@ const PosterCard = () => {
           <div className="about-poster-fade" />
 
           <div className="about-poster-name">
-            <span className="about-poster-kicker">Meet the person behind</span>
+            <span className="about-poster-kicker">Information Systems</span>
             <strong>Damidu Abeysinghe</strong>
           </div>
         </div>
@@ -194,21 +157,6 @@ const PosterCard = () => {
   );
 };
 
-const Pillar = ({ title, text, index }: { title: string; text: string; index: number }) => {
-  const onMove = (e: MouseEvent<HTMLElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
-    e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
-  };
-  return (
-    <li className="about-pillar" onMouseMove={onMove}>
-      <span className="about-pillar-num">0{index + 1}</span>
-      <h3>{title}</h3>
-      <p>{text}</p>
-    </li>
-  );
-};
-
 const About = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const { isLoading } = useLoading();
@@ -218,227 +166,93 @@ const About = () => {
       if (isLoading) return;
       const mm = gsap.matchMedia();
       const motionQuery = "(prefers-reduced-motion: no-preference)";
-      mm.add(motionQuery + " and (max-width: 767px)", () => {
+      mm.add({ motion: motionQuery, desktop: "(min-width: 768px)" }, ({ conditions }) => {
+        if (!conditions?.motion) return;
         const track = sectionRef.current!.querySelector<HTMLElement>(".about-story")!;
         const stage = track.querySelector<HTMLElement>(".about-stage")!;
-        // Track the viewport without pinning or intercepting touch scrolling.
+        const desktop = conditions.desktop;
+        const nativeScroll = ScrollTrigger.isTouch === 1;
+        const scrub = nativeScroll ? 0.38 : 0.26;
         const travel = () => track.offsetHeight - stage.offsetHeight;
-        gsap.to(stage, {
-          y: travel,
-          ease: "none",
-          scrollTrigger: {
-            trigger: track, start: "top top", end: () => "+=" + travel(),
-            scrub: true, invalidateOnRefresh: true,
-          },
-        });
+        // Native touch scrolling can advance before JS runs. Let the browser
+        // hold the panels in place there, and follow ScrollSmoother elsewhere.
+        const hold = (panels: HTMLElement[], trigger: HTMLElement, distance: () => number) => {
+          if (nativeScroll) {
+            gsap.set(panels, { position: "sticky", top: 0 });
+            return;
+          }
+          gsap.to(panels, {
+            y: distance, ease: "none",
+            scrollTrigger: {
+              trigger, start: "top top", end: () => "+=" + distance(),
+              scrub: true, invalidateOnRefresh: true,
+            },
+          });
+        };
+        hold([stage], track, travel);
         gsap.timeline({
           scrollTrigger: {
             trigger: track, start: "top 28%", end: () => "+=" + (travel() + stage.offsetHeight * 0.18),
-            scrub: 0.18, invalidateOnRefresh: true,
+            scrub, invalidateOnRefresh: true,
           },
         })
           .from(".about-statement .about-rw", {
             opacity: 0.16, y: 12, stagger: 0.09, duration: 0.18, ease: "sine.out",
           }, 0)
-          .from(".about-stage .about-float", {
-            y: 40, rotation: -22, scale: 0.55, duration: 1.2, ease: "sine.out",
+          .fromTo(".about-stage .about-float", {
+            xPercent: (i) => [36, -50, 45, -18][i],
+            yPercent: (i) => [-18, 14, 18, -24][i],
+            rotation: (i) => i % 2 ? 25 : -25, scale: 0.76,
+          }, {
+            xPercent: (i) => [-4, -5, -3, -12][i],
+            yPercent: (i) => [22, -8, -5, 20][i],
+            rotation: (i) => i % 2 ? -12 : 16, scale: 1,
+            duration: 1.36, ease: "sine.inOut",
           }, 0);
 
         gsap.from(".about-poster-border", {
           opacity: 0.2, scale: 0.92, y: 28, ease: "sine.out",
-          scrollTrigger: { trigger: ".about-poster", start: "center 96%", end: "center 54%", scrub: 0.2 },
+          scrollTrigger: { trigger: ".about-poster", start: "center 96%", end: "center 54%", scrub },
         });
         // One shared viewport lets each chapter take over without long gaps.
         const summary = sectionRef.current!.querySelector<HTMLElement>(".about-summary")!;
         const viewport = summary.querySelector<HTMLElement>(".about-viewport")!;
         const distance = () => summary.offsetHeight - viewport.offsetHeight;
-        gsap.to(viewport, {
-          y: distance, ease: "none",
-          scrollTrigger: {
-            trigger: summary, start: "top top", end: () => "+=" + distance(),
-            scrub: true, invalidateOnRefresh: true,
-          },
-        });
+        const panels = [viewport];
+        if (desktop) panels.push(sectionRef.current!.querySelector<HTMLElement>(".about-portrait-track")!);
+        hold(panels, summary, distance);
         const chapters = gsap.utils.toArray<HTMLElement>(".about-chapter");
         const sequence = gsap.timeline({
           scrollTrigger: {
             trigger: summary, start: "top top", end: () => "+=" + distance(),
-            scrub: 0.14, invalidateOnRefresh: true,
+            scrub, invalidateOnRefresh: true,
           },
         });
         chapters.forEach((chapter, i) => {
           const direction = i % 2 ? -1 : 1;
           if (i) {
-            sequence.from(chapter, { opacity: 0, xPercent: direction * 10, duration: 0.14 }, i - 0.09);
+            sequence.from(chapter, { autoAlpha: 0, y: 24, duration: 0.23, ease: "sine.inOut" }, i - 0.18);
           }
           sequence
             .from(chapter.querySelectorAll(".about-rw"), {
-              opacity: 0.16, y: 8, duration: 0.08, stagger: { amount: 0.52 }, ease: "none",
+              opacity: 0.18, y: 4, duration: 0.13, stagger: { amount: 0.44 }, ease: "sine.out",
             }, i + 0.06)
-            .from(chapter.querySelectorAll(".about-float"), {
-              rotation: direction * 30, scale: 0.68, x: direction * 24, duration: 0.7,
-            }, i)
+            .fromTo(chapter.querySelectorAll(".about-float"), {
+              xPercent: (n) => direction * (n ? -1 : 1) * (desktop ? 120 : 54),
+              yPercent: (n) => n ? -12 : 12,
+              rotation: direction * 24, scale: 0.76,
+            }, {
+              xPercent: (n) => direction * (n ? 1 : -1) * 14,
+              yPercent: (n) => n ? 8 : -8,
+              rotation: -direction * 16, scale: 1, duration: 0.95, ease: "sine.inOut",
+            }, Math.max(0, i - 0.06))
             .from(chapter.querySelector(".about-progress-fill"), {
               scaleX: 0, duration: 0.85, ease: "none",
             }, i);
           if (i < chapters.length - 1) {
-            sequence.to(chapter, { opacity: 0, y: -36, duration: 0.14 }, i + 0.81);
+            sequence.to(chapter, { autoAlpha: 0, y: -24, duration: 0.22, ease: "sine.inOut" }, i + 0.78);
           }
         });
-      });
-
-      mm.add(motionQuery + " and (min-width: 768px)", () => {
-        // Reveals play once. Reversing on scroll-up hid content that was still on
-        // screen (triggers sit at 75–90% of the viewport) and replaying it from a
-        // half-reversed state made the section flicker when scrolling up and down.
-        const toggle = "play none none none";
-
-        // Eyebrow: rule draws out, label follows
-        gsap
-          .timeline({ scrollTrigger: { trigger: ".about-eyebrow", start: "top 88%", toggleActions: toggle } })
-          .from(".about-eyebrow-line", { scaleX: 0, transformOrigin: "left center", duration: 0.9, ease: "expo.out" })
-          .from(".about-eyebrow > span:not(.about-eyebrow-line)", { autoAlpha: 0, x: -12, duration: 0.6, ease: "power3.out" }, "-=0.6");
-
-        // Headline: letters flip up out of their masks one after another, the
-        // underline draws under "code." with a glow pulse, then the intro fades in.
-        // Played on a timer once in view: text moved frame-by-frame with the
-        // scroll shimmers.
-        gsap.set(".about-ch", { yPercent: 115, rotateX: -95, autoAlpha: 0 });
-        gsap.set(".about-hw-underline", { scaleX: 0 });
-        gsap.set(".about-intro", { autoAlpha: 0, y: 30 });
-        gsap
-          .timeline({ scrollTrigger: { trigger: ".about-head", start: "top 75%", toggleActions: toggle } })
-          .to(".about-ch", {
-            yPercent: 0,
-            rotateX: 0,
-            autoAlpha: 1,
-            duration: 1.1,
-            ease: "expo.out",
-            stagger: 0.035,
-          })
-          .to(".about-hw-underline", { scaleX: 1, duration: 0.9, ease: "expo.inOut" }, "-=0.5")
-          .fromTo(
-            ".about-hw.is-accent",
-            { textShadow: "0 0 0px rgba(194,164,255,0)" },
-            { textShadow: "0 0 40px rgba(194,164,255,0.7)", duration: 0.45, ease: "power2.out", yoyo: true, repeat: 1 },
-            "<0.3"
-          )
-          .to(".about-intro", { autoAlpha: 1, y: 0, duration: 0.9, ease: "expo.out" }, "-=0.8");
-
-        // Photo: opens from a small window while zooming out, tied to scroll.
-        // Only clip-path and the image's scale change, so nothing jitters.
-        gsap
-          .timeline({
-            scrollTrigger: { trigger: ".about-poster", start: "top 95%", end: "center 50%", scrub: 1 },
-          })
-          .fromTo(
-            ".about-poster-border",
-            { clipPath: "inset(36% 28% 36% 28% round 24px)" },
-            { clipPath: "inset(0% 0% 0% 0% round 24px)", ease: "power2.out" }
-          )
-          .fromTo(".about-poster-media", { scale: 1.5 }, { scale: 1, ease: "power2.out", force3D: true }, 0);
-
-        // Name plate and footer slide in once the photo is mostly open
-        gsap
-          .timeline({ scrollTrigger: { trigger: ".about-poster", start: "top 45%", toggleActions: toggle } })
-          .from(".about-poster-name > *", { autoAlpha: 0, y: 26, duration: 0.8, ease: "expo.out", stagger: 0.08 })
-          .from(".about-poster-head", { autoAlpha: 0, duration: 0.6 }, "<")
-          .from(".about-poster-foot", { opacity: 0, y: 14, duration: 0.7, ease: "expo.out" }, "<0.1");
-
-        // Copy reads itself in: each word brightens from dim grey as the paragraph
-        // scrolls past (opacity and colour only, so nothing moves or shimmers)
-        gsap.utils.toArray<HTMLElement>(".about-copy p, .about-ambition p").forEach((p) => {
-          gsap.fromTo(
-            p.querySelectorAll(".about-rw"),
-            { opacity: 0.1, color: "#6f6976" },
-            {
-              opacity: 1,
-              color: p.matches(".about-lead, .about-ambition p") ? "#ffffff" : "#d6d0dc",
-              ease: "none",
-              stagger: 0.1,
-              scrollTrigger: { trigger: p, start: "top 90%", end: "bottom 60%", scrub: 0.5 },
-            }
-          );
-        });
-
-        // Key phrases get a highlighter swipe once they've been read
-        gsap.utils.toArray<HTMLElement>(".about-copy mark, .about-ambition mark").forEach((m) => {
-          gsap.fromTo(
-            m,
-            { backgroundSize: "0% 100%" },
-            {
-              backgroundSize: "100% 100%",
-              ease: "power1.inOut",
-              scrollTrigger: { trigger: m, start: "top 75%", end: "top 50%", scrub: 0.6 },
-            }
-          );
-        });
-
-        // Tags pop in one after another
-        gsap.from(".about-tags li", {
-          autoAlpha: 0,
-          y: 18,
-          scale: 0.9,
-          duration: 0.6,
-          ease: "back.out(1.8)",
-          stagger: 0.06,
-          scrollTrigger: { trigger: ".about-tags", start: "top 90%", toggleActions: toggle },
-        });
-
-        // Pillar cards flip up from a tilt in a wave as they come into view
-        const pillarsHidden = { autoAlpha: 0, y: 120, rotateX: -40, transformPerspective: 900, transformOrigin: "50% 100%" };
-        gsap.set(".about-pillar", pillarsHidden);
-        ScrollTrigger.batch(".about-pillar", {
-          start: "top 90%",
-          once: true,
-          onEnter: (els) =>
-            gsap.to(els, { autoAlpha: 1, y: 0, rotateX: 0, duration: 1.2, ease: "expo.out", stagger: 0.14, overwrite: true }),
-        });
-
-        // Band rows fade up as they enter
-        gsap.from(".about-band-row span", {
-          autoAlpha: 0,
-          duration: 1,
-          ease: "power2.out",
-          stagger: 0.04,
-          scrollTrigger: { trigger: ".about-band", start: "top 85%", toggleActions: toggle },
-        });
-
-        // Ambition: side rule grows with scroll, label slides in
-        gsap.fromTo(
-          ".about-ambition-rule",
-          { scaleY: 0 },
-          {
-            scaleY: 1,
-            ease: "none",
-            scrollTrigger: { trigger: ".about-ambition", start: "top 85%", end: "bottom 60%", scrub: 0.5 },
-          }
-        );
-        gsap.from(".about-ambition-label", {
-          autoAlpha: 0,
-          x: -16,
-          duration: 0.7,
-          ease: "expo.out",
-          scrollTrigger: { trigger: ".about-ambition", start: "top 85%", toggleActions: toggle },
-        });
-
-
-        // Outline band slides sideways with scroll, rows in opposite directions.
-        // Positions snap to whole pixels: sub-pixel steps make the thin outlines shimmer.
-        const wholePx = { x: (v: string) => `${Math.round(parseFloat(v))}px` };
-        const shift = (el: HTMLElement) => -Math.round(el.scrollWidth / 4);
-        const bandScroll = { trigger: ".about-band", start: "top bottom", end: "bottom top", scrub: 0.4 };
-        const [rowA, rowB] = gsap.utils.toArray<HTMLElement>(".about-band-row");
-        gsap.fromTo(
-          rowA,
-          { x: 0 },
-          { x: () => shift(rowA), ease: "none", force3D: true, modifiers: wholePx, scrollTrigger: bandScroll }
-        );
-        gsap.fromTo(
-          rowB,
-          { x: () => shift(rowB) },
-          { x: 0, ease: "none", force3D: true, modifiers: wholePx, scrollTrigger: { ...bandScroll } }
-        );
       });
     },
     { scope: sectionRef, dependencies: [isLoading] }
@@ -462,37 +276,10 @@ const About = () => {
         </div>
       </div>
 
-      <div className="about-eyebrow">
-        <span className="about-eyebrow-line" />
-        <span>(01)</span>
-        <span className="about-eyebrow-label">About me</span>
-      </div>
-
-      <div className="about-head">
-        <h2 className="about-headline" aria-label="Technology is more than code.">
-          {HEADLINE.map((line, i) => (
-            <span key={i} className="about-line" aria-hidden="true">
-              {line.map(({ word, accent }, j) => (
-                <Fragment key={j}>
-                  <span className={`about-hw${accent ? " is-accent" : ""}`}>
-                    {[...word].map((c, k) => (
-                      <span key={k} className="about-ch">
-                        {c}
-                      </span>
-                    ))}
-                    {accent && <span className="about-hw-underline" />}
-                  </span>
-                  {j < line.length - 1 && " "}
-                </Fragment>
-              ))}
-            </span>
-          ))}
-        </h2>
-        <p className="about-intro">{INTRO}</p>
-      </div>
-
       <div className="about-grid">
-        <PosterCard />
+        <div className="about-portrait-track">
+          <PosterCard />
+        </div>
         <div className="about-summary">
           <div className="about-viewport">
             {CHAPTERS.map(({ title, text, icon, companion }, index) => (
@@ -513,56 +300,7 @@ const About = () => {
             ))}
           </div>
         </div>
-
-        <div className="about-copy">
-          <p className="about-lead">
-            <Words text="Hello! I'm _Damidu Abeysinghe_, an Information Systems undergraduate at General Sir John Kotelawala Defence University. I publish my research as _DDT Abeysinghe_." />
-          </p>
-          {COPY.map((t) => (
-            <p key={t.slice(0, 12)}>
-              <Words text={t} />
-            </p>
-          ))}
-          <ul className="about-tags">
-            {["Researcher", "Hackathons", "Team Lead", "UI/UX", "AI"].map((t) => (
-              <li key={t}>{t}</li>
-            ))}
-          </ul>
-        </div>
       </div>
-
-      <ul className="about-pillars">
-        {PILLARS.map((p, i) => (
-          <Pillar key={p.title} index={i} {...p} />
-        ))}
-      </ul>
-
-      <div className="about-band" aria-hidden="true">
-        <div className="about-band-row about-band-row--a">
-          {[...BAND, ...BAND].map((w, i) => (
-            <span key={i}>
-              {w}
-              <i className="about-band-sep" />
-            </span>
-          ))}
-        </div>
-        <div className="about-band-row about-band-row--b">
-          {[...BAND, ...BAND].reverse().map((w, i) => (
-            <span key={i}>
-              {w}
-              <i className="about-band-sep" />
-            </span>
-          ))}
-        </div>
-      </div>
-
-      <blockquote className="about-ambition">
-        <span className="about-ambition-rule" aria-hidden="true" />
-        <span className="about-ambition-label">Ambition</span>
-        <p>
-          <Words text="To grow into a technology leader who _bridges the gap between business and technology_ — leading teams and delivering innovative digital solutions." />
-        </p>
-      </blockquote>
     </section>
   );
 };
