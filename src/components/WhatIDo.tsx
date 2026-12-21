@@ -117,6 +117,7 @@ export default function WhatIDo() {
       if (!conditions?.fits) return;
       const mobile = conditions.compact;
       root.classList.add("stack-story");
+      const last = panels.length - 1;
       const story = gsap.timeline({
         scrollTrigger: {
           trigger: root,
@@ -126,6 +127,11 @@ export default function WhatIDo() {
           end: () => "+=" + root.clientHeight * panels.length * (mobile ? 0.62 : 1),
           scrub: mobile ? true : 0.38,
           anticipatePin: 1,
+          // Settle native scrolling (including entry from another section).
+          snap: mobile ? {
+            snapTo: 1 / last, inertia: false, directional: false,
+            delay: 0.12, duration: 0.32, ease: "power2.inOut",
+          } : undefined,
         },
       });
       // Each handoff shares a time window so the headings pass in one motion.
@@ -134,7 +140,8 @@ export default function WhatIDo() {
       });
       panels.slice(1).forEach((next, index) => {
         const current = panels[index];
-        const at = 1.25 + index * 2;
+        // Center each mobile transition between evenly spaced resting points.
+        const at = (mobile ? 0.39 : 1.25) + index * 2;
         const slide = { duration: mobile ? 0.85 : 1, ease: "sine.inOut" };
         story
           .to(current.querySelectorAll("li"), {
@@ -153,9 +160,55 @@ export default function WhatIDo() {
           }, at + (mobile ? 0.48 : 0.6));
       });
       story.to(".stack-progress", {
-        scaleX: 1, ease: "none", duration: story.duration() + 0.55,
+        scaleX: 1, ease: "none", duration: mobile ? last * 2 : story.duration() + 0.55,
       }, 0);
-      return () => root.classList.remove("stack-story");
+      const events = new AbortController();
+      let glide: gsap.core.Tween | undefined;
+      if (mobile) {
+        const trigger = story.scrollTrigger!;
+        let origin: Touch | undefined;
+        let index = 0;
+        let handled = false;
+        const { signal } = events;
+        root.addEventListener("touchstart", e => {
+          const y = trigger.scroll();
+          origin = e.touches.length === 1 && y >= trigger.start - 1 && y <= trigger.end + 1
+            ? e.touches[0] : undefined;
+          if (!origin) return;
+          handled = false;
+          if (!glide?.isActive()) index = Math.round(trigger.progress * last);
+        }, { passive: true, signal });
+
+        root.addEventListener("touchmove", e => {
+          if (!origin || e.touches.length !== 1 || !e.cancelable) return;
+          const dy = origin.clientY - e.touches[0].clientY;
+          const dx = origin.clientX - e.touches[0].clientX;
+          const next = index + Math.sign(dy);
+          // Leave the outward swipe at either end to the browser.
+          if (!handled && (Math.abs(dx) > Math.abs(dy) || next < 0 || next > last)) {
+            origin = undefined;
+            return;
+          }
+          e.preventDefault();
+          if (handled || Math.abs(dy) < 26) return;
+          handled = true;
+          index = next;
+          glide?.kill();
+          trigger.getTween(true)?.kill();
+          const position = { y: trigger.scroll() };
+          glide = gsap.to(position, {
+            y: trigger.start + (trigger.end - trigger.start) * next / last,
+            duration: 0.58,
+            ease: "sine.inOut",
+            onUpdate: () => { trigger.scroll(position.y); },
+          });
+        }, { passive: false, signal });
+      }
+      return () => {
+        events.abort();
+        glide?.kill();
+        root.classList.remove("stack-story");
+      };
     });
   }, { scope: section, dependencies: [isLoading, reduced], revertOnUpdate: true });
 

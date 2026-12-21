@@ -11,8 +11,6 @@ const Greeting = lazy(() => import("./Greeting"));
 
 const HOLD = 3; // seconds each word stays on screen
 
-// Shown as the pill above the greeting; set to "" to hide it
-const AVAILABILITY = "Open to internships";
 
 // Rolls two stacked words through a masked slot: out the top, in from below.
 // yPercent keeps the travel equal to the word's own height at every font size.
@@ -38,16 +36,17 @@ function rollWords(first: string, second: string) {
 gsap.registerPlugin(ScrollTrigger);
 
 // Keep the palms together and bow from the waist, then incline the head.
-function animateCharacter() {
+function animateCharacter(section: HTMLElement) {
   const mm = gsap.matchMedia();
 
   mm.add(
     {
       full: "(prefers-reduced-motion: no-preference)",
+      mobile: "(max-width: 600px)",
       reduced: "(prefers-reduced-motion: reduce)",
     },
     (ctx) => {
-      const { full } = ctx.conditions as Record<string, boolean>;
+      const { full, mobile } = ctx.conditions as Record<string, boolean>;
 
       gsap.fromTo(
         ".landing-character-motion",
@@ -58,13 +57,26 @@ function animateCharacter() {
 
       if (!full) return;
 
+      if (mobile) {
+        gsap.timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: { trigger: section, start: "top top", end: "bottom top", scrub: true },
+        })
+          .to(".landing-intro", { yPercent: -18, opacity: 0.3, duration: 0.4 }, 0)
+          .to(".landing-character-halo", { rotation: 95, scale: 1.55, duration: 0.75 }, 0)
+          .to(".landing-character", { yPercent: -8, scale: 0.76, opacity: 0, duration: 0.6 }, 0.1)
+          .to(".landing-info", { yPercent: -10, scale: 1.1, duration: 0.6 }, 0)
+          .to(".landing-info", { opacity: 0, duration: 0.3 }, 0.7);
+        return;
+      }
+
       // Sink and fade as the hero leaves the screen
       gsap.to(".landing-character-scroll", {
         y: 120,
         scale: 0.94,
         autoAlpha: 0.2,
         ease: "none",
-        scrollTrigger: { trigger: ".landing-section", start: "top top", end: "bottom top", scrub: true },
+        scrollTrigger: { trigger: section, start: "top top", end: "bottom top", scrub: true },
       });
 
     }
@@ -86,8 +98,8 @@ const Landing = () => {
   // unmount, so the loop never targets stale nodes or stacks up
   useGSAP(
     () => {
-      if (isLoading) return;
-      animateCharacter();
+      if (isLoading || !containerRef.current) return;
+      animateCharacter(containerRef.current);
       // Endless word swap is decorative motion: hold the first word instead
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       rollWords(".landing-h2-info", ".landing-h2-info-1");
@@ -98,15 +110,10 @@ const Landing = () => {
 
   return (
     <>
-      <div className="landing-section" id="landingDiv">
-        <div className="landing-container" ref={containerRef}>
+      <div className="landing-section" id="landingDiv" ref={containerRef}>
+        <div className="landing-container">
           <div className="landing-intro">
-            {AVAILABILITY && (
-              <p className="landing-status">
-                <span className="landing-status-dot" aria-hidden="true" />
-                {AVAILABILITY}
-              </p>
-            )}
+
             <p className="landing-hello">
               <span lang="si" className="landing-si">
                 ආයුබෝවන්

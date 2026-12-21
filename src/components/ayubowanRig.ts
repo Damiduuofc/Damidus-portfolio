@@ -314,8 +314,7 @@ export function createRig(portrait: T.Texture) {
     spine.rotation.x = 0.14 * bow;
     neck.rotation.x = 0.16 * nod;
     head.rotation.x = 0.094 * nod;
-    chest.position.y = 1.42 + 0.013 * Math.sin(clock * 1.85);
-    arms.forEach((update) => update(lift, join));
+    chest.position.y = 1.42 + 0.013 * Math.sin(clock * 1.85);    arms.forEach((update) => update(lift, join));
   }
   pose(0, 0);
   return { root, pose };
