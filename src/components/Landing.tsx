@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { lazy, Suspense, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -6,6 +6,8 @@ import { ScrollSmoother } from "gsap/ScrollSmoother";
 import { MdArrowDownward, MdOutlineFileDownload } from "react-icons/md";
 import { useLoading } from "../context/LoadingProvider";
 import "./styles/Landing.css";
+
+const Greeting = lazy(() => import("./Greeting"));
 
 const HOLD = 3; // seconds each word stays on screen
 
@@ -35,8 +37,7 @@ function rollWords(first: string, second: string) {
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Avatar motion: soft reveal, slow float, a slight lean toward the pointer
-// and a gentle sink as the hero scrolls away
+// Keep the palms together and bow from the waist, then incline the head.
 function animateCharacter() {
   const mm = gsap.matchMedia();
 
@@ -44,10 +45,9 @@ function animateCharacter() {
     {
       full: "(prefers-reduced-motion: no-preference)",
       reduced: "(prefers-reduced-motion: reduce)",
-      finePointer: "(hover: hover) and (pointer: fine)",
     },
     (ctx) => {
-      const { full, finePointer } = ctx.conditions as Record<string, boolean>;
+      const { full } = ctx.conditions as Record<string, boolean>;
 
       gsap.fromTo(
         ".landing-character-motion",
@@ -58,18 +58,6 @@ function animateCharacter() {
 
       if (!full) return;
 
-      // Idle float, with the floor shadow tightening as the avatar rises
-      gsap.to(".landing-character-float", { y: -8, duration: 3.2, ease: "sine.inOut", yoyo: true, repeat: -1 });
-      gsap.to(".landing-character-shadow", {
-        scaleX: 0.9,
-        autoAlpha: 0.35,
-        duration: 3.2,
-        ease: "sine.inOut",
-        yoyo: true,
-        repeat: -1,
-      });
-      gsap.to(".landing-character-halo", { scale: 1.06, duration: 4, ease: "sine.inOut", yoyo: true, repeat: -1 });
-
       // Sink and fade as the hero leaves the screen
       gsap.to(".landing-character-scroll", {
         y: 120,
@@ -79,22 +67,6 @@ function animateCharacter() {
         scrollTrigger: { trigger: ".landing-section", start: "top top", end: "bottom top", scrub: true },
       });
 
-      if (!finePointer) return;
-
-      // Lean toward the pointer (a few px / degrees, eased)
-      const tilt = ".landing-character-tilt";
-      const toX = gsap.quickTo(tilt, "x", { duration: 0.9, ease: "power3.out" });
-      const toRotY = gsap.quickTo(tilt, "rotationY", { duration: 0.9, ease: "power3.out" });
-      const toRotX = gsap.quickTo(tilt, "rotationX", { duration: 0.9, ease: "power3.out" });
-      const onMove = (e: MouseEvent) => {
-        const nx = e.clientX / window.innerWidth - 0.5;
-        const ny = e.clientY / window.innerHeight - 0.5;
-        toX(nx * 18);
-        toRotY(nx * 10);
-        toRotX(ny * -5);
-      };
-      window.addEventListener("mousemove", onMove);
-      return () => window.removeEventListener("mousemove", onMove);
     }
   );
 }
@@ -175,16 +147,14 @@ const Landing = () => {
               <div className="landing-h2-info-1">Designer</div>
             </h2>
           </div>
-          <div className="landing-character" aria-hidden="true">
+          <div className="landing-character">
             <div className="landing-character-halo" />
             <div className="landing-character-scroll">
               <div className="landing-character-motion">
                 <div className="landing-character-shadow" />
-                <div className="landing-character-tilt">
-                  <div className="landing-character-float">
-                    <img src="/images/character.webp" alt="" width={383} height={753} />
-                  </div>
-                </div>
+                <Suspense fallback={<img src="/images/ayubowan.webp" alt="" width={893} height={1761} />}>
+                  <Greeting ready={!isLoading} />
+                </Suspense>
               </div>
             </div>
           </div>

@@ -22,27 +22,40 @@
   width: min(34vw, 420px);
   z-index: 8;
   pointer-events: none;
-  perspective: 900px;
+  filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.4));
 }
 /* Motion layers — each is driven by one GSAP tween (see Landing.tsx) */
 .landing-character-scroll,
-.landing-character-motion,
-.landing-character-tilt,
-.landing-character-float {
+.landing-character-motion {
   position: relative;
   will-change: transform;
 }
 .landing-character-motion {
   opacity: 0; /* revealed by the entrance tween */
 }
-.landing-character-tilt {
-  transform-style: preserve-3d;
+.landing-greeting {
+  display: block;
+  position: relative;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: auto;
+  cursor: pointer;
+  aspect-ratio: 893 / 1761;
 }
-.landing-character img {
+.landing-greeting:disabled {
+  cursor: default;
+}
+.landing-character img,
+.landing-greeting canvas:not([hidden]) {
   width: 100%;
   height: auto;
   display: block;
-  filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.4));
+  pointer-events: none;
+}
+.landing-greeting canvas:not([hidden]) {
+  height: 100%;
 }
 /* Soft lavender halo behind the avatar */
 .landing-character-halo {
