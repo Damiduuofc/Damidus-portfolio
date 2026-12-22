@@ -188,11 +188,11 @@ const Navbar = () => {
         </a>
 
         <a
-          href="mailto:damiduofc@gmail.com"
+          href="mailto:hi@damiduuofc.dev"
           className="navbar-connect"
           data-cursor="disable"
         >
-          damiduofc@gmail.com
+          hi@damiduuofc.dev
         </a>
 
         <ul className="nav-links">
@@ -242,7 +242,7 @@ const Navbar = () => {
         </ol>
 
         <div className="mobile-menu-footer">
-          <a href="mailto:damiduofc@gmail.com">damiduofc@gmail.com</a>
+          <a href="mailto:hi@damiduuofc.dev">hi@damiduuofc.dev</a>
           <a href="/Damidu_Abeysinghe.pdf" download="Damidu_Abeysinghe_Resume.pdf">
             Download résumé
           </a>

@@ -133,7 +133,7 @@
   display: flex;
   align-items: baseline;
   gap: 16px;
-  padding: clamp(8px, 3dvh - 8px, 15px) 0;
+  padding: clamp(10px, 5dvh - 12px, 20px) 0;
   font-size: min(8vw, clamp(23px, 4dvh, 32px));
   line-height: 1.2;
   font-weight: 500;
