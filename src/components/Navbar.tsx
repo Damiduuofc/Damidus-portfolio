@@ -1,4 +1,3 @@
-import Snowfall from "./Snowfall";
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useGSAP } from "@gsap/react";
@@ -176,7 +175,6 @@ const Navbar = () => {
   return (
     <>
       <header className="header">
-        <Snowfall />
         {/* Fixed Logo Section */}
         <a
           href="/#"
