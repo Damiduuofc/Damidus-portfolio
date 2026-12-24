@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/react";
 import { LoadingProvider } from "./context/LoadingProvider";
 import Cursor from "./components/Cursor";
 import Navbar from "./components/Navbar";
+import Snowfall from "./components/Snowfall";
 import SocialIcons from "./components/SocialIcons";
 import Landing from "./components/Landing";
 import About from "./components/About";
@@ -60,6 +61,7 @@ const App = () => {
       {/* Fixed UI lives outside #smooth-content: ScrollSmoother transforms that
           element, which would make position: fixed scroll with the page */}
       <Navbar />
+      <Snowfall />
       {isHome && (
         <>
           <Cursor />
