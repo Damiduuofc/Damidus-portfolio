@@ -1,0 +1,58 @@
+.snow-toggle {
+  position: absolute;
+  left: 73px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  color: #9693a2;
+  font-size: 18px;
+  cursor: pointer;
+}
+.snow-toggle[aria-pressed="true"] {
+  color: #bdeaff;
+  background: radial-gradient(circle, #86caff30, transparent 70%);
+}
+.snow-toggle:hover {
+  color: white;
+}
+.snowfall {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 9998;
+  color: #e2f5ff;
+  background: radial-gradient(ellipse at top right, #649fff12, transparent 48%);
+}
+.snowfall span {
+  position: absolute;
+  top: -20px;
+  animation: snow-drift linear infinite;
+}
+.snowfall span:empty {
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 1.4em #aedfff99;
+}
+.snowfall svg {
+  width: 12px;
+  height: 12px;
+}
+@keyframes snow-drift {
+  from { transform: translate(-15px, 0); }
+  35% { transform: translate(24px, calc(35vh + 14px)) rotate(65deg); }
+  70% { transform: translate(-8px, calc(70vh + 28px)) rotate(130deg); }
+  to { transform: translate(18px, calc(100vh + 40px)) rotate(180deg); }
+}
+@media (max-width: 700px) {
+  .snowfall span:nth-child(n+46) { display: none; }
+}
+@media (prefers-reduced-motion: reduce), print {
+  .snowfall, .snow-toggle { display: none; }
+}
