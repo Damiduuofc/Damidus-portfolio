@@ -4,12 +4,8 @@ import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { useLoading } from "../context/LoadingProvider";
 import { useReducedMotion } from "framer-motion";
-import { FaJava } from "react-icons/fa";
 import { FiCloud, FiDatabase, FiLink, FiRadio, FiServer } from "react-icons/fi";
-import { SiGnubash, SiNextdotjs, SiVite, SiTailwindcss, SiBootstrap, SiShadcnui,
-  SiLucide, SiThreedotjs, SiExpo, SiSocketdotio, SiGit,
-  SiGithub, SiGithubactions, SiVercel, SiCanva, SiCss, SiExpress, SiFigma, SiHtml5, SiJavascript, SiMongodb,
-  SiMysql, SiNodedotjs, SiReact, SiTypescript } from "react-icons/si";
+import { SiGnubash, SiShadcnui, SiLucide, SiExpo, SiSocketdotio, SiGithub, SiGithubactions, SiExpress, SiJavascript } from "react-icons/si";
 import "./styles/WhatIDo.css";
 
 const groups = [
@@ -18,11 +14,11 @@ const groups = [
     description: "I write code for web apps, databases and shell scripts.",
     tools: [
       ["JavaScript", SiJavascript, "#f7df1e"],
-      ["TypeScript", SiTypescript, "#539cf0"],
-      ["Java", FaJava, "#ff825c"],
+      ["TypeScript", "/stack/typescript.svg"],
+      ["Java", "/stack/java.svg"],
       ["SQL", FiDatabase, "#68b9e0"],
-      ["HTML5", SiHtml5, "#ff683c"],
-      ["CSS3", SiCss, "#ae8aff"],
+      ["HTML5", "/stack/html5.svg"],
+      ["CSS3", "/stack/css3.svg"],
       ["Bash / Shell", SiGnubash, "#84ce62"],
     ],
   },
@@ -30,21 +26,21 @@ const groups = [
     title: "Front end",
     description: "I build responsive interfaces and interactive 3D scenes.",
     tools: [
-      ["React.js", SiReact, "#61dafb"],
-      ["Next.js", SiNextdotjs, "#fff"],
-      ["Vite", SiVite, "#ae8aff"],
-      ["Tailwind CSS", SiTailwindcss, "#38bdf8"],
-      ["Bootstrap", SiBootstrap, "#ae8aff"],
+      ["React.js", "/stack/react.svg"],
+      ["Next.js", "/stack/next.svg"],
+      ["Vite", "/stack/vitejs.svg"],
+      ["Tailwind CSS", "/stack/tailwind.svg"],
+      ["Bootstrap", "/stack/bootstrap.svg"],
       ["shadcn/ui", SiShadcnui, "#fff"],
       ["Lucide React", SiLucide, "#ff846a"],
-      ["React Three Fiber", SiThreedotjs, "#fff"],
+      ["React Three Fiber", "/stack/three.svg"],
     ],
   },
   {
     title: "Mobile",
     description: "I build mobile apps for iOS and Android with React Native.",
     tools: [
-      ["React Native", SiReact, "#61dafb"],
+      ["React Native", "/stack/react.svg"],
       ["Expo", SiExpo, "#fff"],
     ],
   },
@@ -52,7 +48,7 @@ const groups = [
     title: "Back end",
     description: "I connect apps to services and keep data in sync.",
     tools: [
-      ["Node.js", SiNodedotjs, "#84ce62"],
+      ["Node.js", "/stack/node.svg"],
       ["Express.js", SiExpress, "#fff"],
       ["REST APIs", FiServer, "#68b9e0"],
       ["Socket.IO", SiSocketdotio, "#fff"],
@@ -64,28 +60,28 @@ const groups = [
     title: "Databases",
     description: "I model data with relational tables and document collections.",
     tools: [
-      ["MongoDB", SiMongodb, "#55ce70"],
+      ["MongoDB", "/stack/mongodb.svg"],
       ["MongoDB Atlas", FiCloud, "#84ce62"],
-      ["MySQL", SiMysql, "#68b9e0"],
+      ["MySQL", "/stack/mysql.svg"],
     ],
   },
   {
     title: "Delivery",
     description: "I track changes, automate checks and deploy web apps.",
     tools: [
-      ["Git", SiGit, "#ff683c"],
+      ["Git", "/stack/git.svg"],
       ["GitHub", SiGithub, "#fff"],
       ["GitHub Actions", SiGithubactions, "#539cf0"],
-      ["Vercel", SiVercel, "#fff"],
+      ["Vercel", "/stack/vercel.svg"],
     ],
   },
   {
     title: "Design",
     description: "I design interfaces, prototype interactions and edit photos.",
     tools: [
-      ["Figma", SiFigma, "#ff846a"],
+      ["Figma", "/stack/figma.svg"],
       ["Photoshop", "/stack/adobephotoshop.svg"],
-      ["Canva", SiCanva, "#42d6df"],
+      ["Canva", "/stack/canva.png"],
       ["Lightroom", "/stack/adobelightroom.svg"],
     ],
   },

@@ -78,7 +78,8 @@
 }
 .stack-group :is(img, svg) {
   width: min(8vw, 6svh, 56px);
-  height: auto;
+  height: min(8vw, 6svh, 56px);
+  object-fit: contain;
 }
 .stack-track {
   display: none;
