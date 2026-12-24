@@ -4,7 +4,7 @@ import "./styles/Snowfall.css";
 
 export default function Snowfall() {
   const [flakes] = useState(() =>
-    Array.from({ length: 48 }, (_, index) => {
+    Array.from({ length: 120 }, (_, index) => {
       const depth = Math.random();
       const duration = 26 - depth * 15;
       return (

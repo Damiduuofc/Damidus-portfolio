@@ -29,12 +29,19 @@
   70% { transform: translate(-8px, calc(70vh + 28px)) rotate(130deg); }
   to { transform: translate(18px, calc(100vh + 40px)) rotate(180deg); }
 }
-/* Keep the effect phone-only and respect the system motion preference. */
-@media screen and (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+/* Keep snow off when the visitor has enabled reduced motion. */
+@media screen and (prefers-reduced-motion: no-preference) {
   .snowfall {
     display: block;
   }
   .snowfall span {
     animation: snow-drift linear infinite;
+  }
+}
+
+/* Keep the lighter snowfall density on phones. */
+@media (max-width: 767px) {
+  .snowfall span:nth-child(n+49) {
+    display: none;
   }
 }
