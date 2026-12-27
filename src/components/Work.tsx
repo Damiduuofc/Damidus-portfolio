@@ -20,16 +20,33 @@ function ProjectSpiral({ preview }: { preview: (project: WorkItem) => void }) {
 
   useGSAP(() => {
     const media = gsap.matchMedia();
-    media.add("(prefers-reduced-motion: no-preference)", () => {
-      const cards = [...stage.current!.querySelectorAll<HTMLElement>(".work-cover")];
+    media.add({
+      motion: "(prefers-reduced-motion: no-preference)",
+      compact: "(max-width: 900px), (pointer: coarse)",
+    }, ({ conditions }) => {
+      if (!conditions?.motion) return;
+      const mobile = conditions.compact;
+      const gallery = stage.current!;
+      const track = gallery.parentElement!;
+      // Native sticky positioning follows touch momentum without JS pin corrections.
+      if (mobile) {
+        track.classList.add("work-sticky");
+        track.style.height = (100 + count * 48) + "svh";
+      }
+      const cards = [...gallery.querySelectorAll<HTMLElement>(".work-cover")];
+      let current = -1;
       const draw = (progress: number) => {
         const step = progress * count;
         const position = Math.min(step, count - 1);
-        setActive(Math.round(step));
+        const next = Math.round(step);
+        if (next !== current) {
+          current = next;
+          setActive(next);
+        }
         cards.forEach((card, i) => {
           const distance = turns[i] - position;
           const offset = Math.abs(distance);
-          card.hidden = offset >= 5;
+          if (card.hidden !== (offset >= 5)) card.hidden = offset >= 5;
           if (card.hidden) return;
           const angle = distance * .93;
           const depth = (1 + Math.cos(angle)) / 2;
@@ -41,15 +58,34 @@ function ProjectSpiral({ preview }: { preview: (project: WorkItem) => void }) {
         });
       };
       draw(0);
-      ScrollTrigger.create({
-        trigger: stage.current,
-        pin: true,
-        start: "top top",
-        end: () => "+=" + count * window.innerHeight * .48,
-        onUpdate: self => draw(self.progress),
-        onRefresh: self => draw(self.progress),
-      });
+      if (mobile) {
+        const playhead = { progress: 0 };
+        gsap.to(playhead, {
+          progress: 1,
+          ease: "none",
+          onUpdate: () => draw(playhead.progress),
+          scrollTrigger: {
+            trigger: track,
+            start: "top top",
+            end: () => "+=" + (track.clientHeight - gallery.clientHeight),
+            scrub: 0.16,
+          },
+        });
+      } else {
+        ScrollTrigger.create({
+          trigger: gallery,
+          pin: true,
+          start: "top top",
+          end: () => "+=" + count * window.innerHeight * .48,
+          onUpdate: self => draw(self.progress),
+          onRefresh: self => draw(self.progress),
+        });
+      }
       return () => {
+        if (mobile) {
+          track.classList.remove("work-sticky");
+          track.style.removeProperty("height");
+        }
         setActive(null);
         cards.forEach(card => {
           card.hidden = false;

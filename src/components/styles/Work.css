@@ -88,7 +88,21 @@
   box-shadow: 0 14px 45px #0007;
   transition: scale .3s;
 }
-.work-cover:is(:hover,:focus-visible) img { scale: 1.045; }
+@media (hover: hover) and (pointer: fine) {
+  .work-cover:is(:hover,:focus-visible) img { scale: 1.045; }
+}
+.work-sticky > .work-stage {
+  position: sticky;
+  top: 0;
+}
+.work-sticky .work-cover:not([hidden]) {
+  will-change: transform, opacity;
+}
+.work-sticky .work-cover img { box-shadow: 0 8px 20px #0006; }
+.work-sticky .work-light {
+  filter: blur(3px);
+  transform: translateZ(0);
+}
 .work-finale {
   position: absolute;
   inset: 0;
