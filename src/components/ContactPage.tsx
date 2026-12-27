@@ -90,8 +90,8 @@ export default function ContactPage() {
           <button type="submit" data-state={status} aria-busy={status === "sending"}
             disabled={status === "sending" || status === "success"}>
             <span className="send-liquid" aria-hidden="true">
-              <svg viewBox="0 0 240 12" preserveAspectRatio="none">
-                <path fill="currentColor" d="M0 6 Q30 -5 60 6 T120 6 T180 6 T240 6 V12 H0Z" />
+              <svg viewBox="0 0 14 120" preserveAspectRatio="none">
+                <path fill="currentColor" d="M0 0 H7 Q20 15 7 30 T7 60 T7 90 T7 120 H0Z" />
               </svg>
             </span>
             {status === "sending" ? "Sending…" : status === "success" ? "Submitted" : "Send message"}

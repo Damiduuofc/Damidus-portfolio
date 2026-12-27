@@ -138,30 +138,30 @@
   z-index: -1;
   color: #1266d6;
   background: linear-gradient(currentColor, #064baa);
-  transform: translateY(125%);
+  transform: translateX(-110%);
   pointer-events: none;
 }
 .send-liquid svg {
   position: absolute;
-  bottom: calc(100% - 1px);
-  left: 0;
-  width: 200%;
-  height: 12px;
+  left: calc(100% - 1px);
+  top: 0;
+  width: 14px;
+  height: 200%;
 }
-.inquiry button[data-state="sending"] .send-liquid { transform: translateY(28%); }
-.inquiry button[data-state="success"] .send-liquid { transform: translateY(0); }
+.inquiry button[data-state="sending"] .send-liquid { transform: translateX(-28%); }
+.inquiry button[data-state="success"] .send-liquid { transform: translateX(0); }
 @media (prefers-reduced-motion: no-preference) {
   .send-liquid { transition: transform .35s ease; }
   .inquiry button[data-state="sending"] .send-liquid {
-    animation: liquid-rise 8s ease-out forwards;
+    animation: liquid-fill 8s ease-out forwards;
   }
   .inquiry button[data-state="sending"] svg { animation: liquid-wave 1.25s linear infinite; }
-  @keyframes liquid-rise {
-    0% { transform: translateY(115%); }
-    15% { transform: translateY(56%); }
-    100% { transform: translateY(18%); }
+  @keyframes liquid-fill {
+    0% { transform: translateX(-110%); }
+    15% { transform: translateX(-56%); }
+    100% { transform: translateX(-12%); }
   }
-  @keyframes liquid-wave { to { transform: translateX(-50%); } }
+  @keyframes liquid-wave { to { transform: translateY(-50%); } }
 }
 .inquiry [role=status]:not(:empty) { margin-top: 18px; }
 .inquiry [role=status] a { text-decoration: underline; }
