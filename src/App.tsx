@@ -13,6 +13,7 @@ import Work from "./components/Work";
 import Publications from "./components/Publications";
 import Hackathons from "./components/Hackathons";
 import Volunteering from "./components/Volunteering";
+import ContactPage from "./components/ContactPage";
 import ProjectsPage from "./components/ProjectsPage";
 //import Career from "./components/Career";
 import Contact from "./components/Contact";
@@ -38,7 +39,6 @@ const HomePage = () => {
       <Publications />
       <Hackathons />
       {/* <Career /> */}
-      <Contact />
     </>
   );
 };
@@ -73,9 +73,11 @@ const App = () => {
           <div id="main-content" tabIndex={-1} />
           <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="/contact" element={<ContactPage />} />
             <Route path="/projects" element={<ProjectsPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
+          {["/", "/projects", "/contact"].includes(pathname) && <Contact key={pathname} />}
         </main>
       </div>
       <Analytics />

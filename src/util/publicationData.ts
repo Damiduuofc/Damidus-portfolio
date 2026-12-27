@@ -20,6 +20,7 @@ export interface PublicationItem {
   publisher: string;
   conferenceName: string;
   publicationDate: string;
+  datePublished: string;
   authors: {
     name: string;
     role?: string;
@@ -55,6 +56,7 @@ export const publicationsData: PublicationItem[] = [
     publisher: "National Police Academy Sri Lanka",
     conferenceName: "International Research Conference of National Police Academy Sri Lanka (NPAIRC)",
     publicationDate: "31 August 2026",
+    datePublished: "2026-08-31",
     status: "Conference Paper",
     department: "Department of Information Technology",
     faculty: "Faculty of Computing",

@@ -3,11 +3,12 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://damiduuofc.dev/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-28</lastmod>
     <image:image>
-      <image:loc>https://damiduuofc.dev/og-image.jpg?v=2</image:loc>
+      <image:loc>https://damiduuofc.dev/images/about/damidu-portrait.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://damiduuofc.dev/og-image.jpg?v=3</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://damiduuofc.dev/images/research/npairc-2026-conference.webp</image:loc>
@@ -18,8 +19,37 @@
   </url>
   <url>
     <loc>https://damiduuofc.dev/projects</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-28</lastmod>
+    <image:image>
+      <image:loc>https://damiduuofc.dev/images/hms.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://damiduuofc.dev/images/rotaract-website.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://damiduuofc.dev/images/the_viyana_cafe.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://damiduuofc.dev/images/care101.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://damiduuofc.dev/images/care101-uiux.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://damiduuofc.dev/images/coffee-joy.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://damiduuofc.dev/images/student-system.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://damiduuofc.dev/images/kdu-minimart-pos.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://damiduuofc.dev/images/super-mario-dsa.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://damiduuofc.dev/contact</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
 </urlset>

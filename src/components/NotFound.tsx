@@ -8,7 +8,7 @@ const NotFound = () => {
   usePageMeta(
     "Page not found | Damidu Abeysinghe",
     "This page doesn't exist. Head back to Damidu Abeysinghe's portfolio.",
-    "/"
+    null
   );
 
   // Every URL is served index.html (200), so tell crawlers not to index this one

@@ -1,3 +1,5 @@
+# Public portfolio pages and assets are available to all search crawlers,
+# including Googlebot, Bingbot, OAI-SearchBot and other AI search agents.
 User-agent: *
 Allow: /
 

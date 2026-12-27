@@ -14,7 +14,7 @@ const navLinks = [
   { href: "#work", label: "Work" },
   { href: "#publications", label: "Publications" },
   { href: "#hackathons", label: "Hackathons" },
-  { href: "#contact", label: "Contact" },
+  { href: "/contact", label: "Contact" },
 ];
 
 gsap.registerPlugin(ScrollSmoother, ScrollTrigger);
@@ -156,6 +156,12 @@ const Navbar = () => {
     e.preventDefault();
     setMenuOpen(false);
 
+    if (targetSelector === "/contact") {
+      if (location.pathname === "/contact") scrollToSection(0);
+      else navigate("/contact");
+      return;
+    }
+
     if (location.pathname !== "/") {
       navigate(`/${targetSelector}`);
       return;
@@ -185,6 +191,10 @@ const Navbar = () => {
     scrollToSection(0);
   };
 
+  useEffect(() => {
+    if (!location.hash) ScrollSmoother.get()?.scrollTop(0);
+  }, [location.pathname, location.hash]);
+
   // Scroll to target hash if arriving from another page or direct link
   useEffect(() => {
     if (location.pathname === "/" && location.hash) {
@@ -213,7 +223,7 @@ const Navbar = () => {
         <nav aria-label="Main" className="desktop-nav">
           <ul className="nav-links">
             <li><a href="/" onClick={handleLogoClick} aria-label="Home"><HoverLinks text="Home" /></a></li>
-            {navLinks.filter(link => link.href !== "#contact").map(link => (
+            {navLinks.filter(link => link.href !== "/contact").map(link => (
               <li key={link.href}>
                 <a data-href={link.href} href={`/${link.href}`} aria-label={link.label}
                   onClick={e => handleNavClick(e, link.href)}>
@@ -223,8 +233,8 @@ const Navbar = () => {
             ))}
           </ul>
         </nav>
-        <a href="/#contact" className="navbar-connect" data-cursor="disable"
-          onClick={e => handleNavClick(e, "#contact")}>
+        <a href="/contact" className="navbar-connect" data-cursor="disable"
+          onClick={e => handleNavClick(e, "/contact")}>
           Let’s connect
         </a>
 

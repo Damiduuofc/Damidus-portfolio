@@ -1,0 +1,17 @@
+# Damidu Abeysinghe
+
+> Damidu Abeysinghe is a full-stack developer and UI/UX designer in Sri Lanka. He studies Information Systems at General Sir John Kotelawala Defence University and publishes research as DDT Abeysinghe.
+
+## Portfolio
+
+- [Profile](https://damiduuofc.dev/): Skills, volunteering, research and design competitions.
+- [Projects](https://damiduuofc.dev/projects): Websites, healthcare applications, interface design and desktop software.
+- [Research](https://damiduuofc.dev/#publications): A review of AI methods for detecting violence and suspicious behaviour in CCTV footage, presented at NPAIRC 2026.
+- [Hackathons](https://damiduuofc.dev/#hackathons): Team Beyond Interface reached the top 10 at Cre8X 3.0.
+- [Contact](https://damiduuofc.dev/contact): Project inquiries and research collaborations. Email hi@damiduuofc.dev.
+
+## Additional resources
+
+- [Portfolio in plain text](https://damiduuofc.dev/llms-full.txt): Project descriptions, technology stacks, source links and publication details.
+- [GitHub](https://github.com/Damiduuofc)
+- [LinkedIn](https://www.linkedin.com/in/damidu-abeysinghe/)

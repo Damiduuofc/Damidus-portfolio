@@ -112,3 +112,16 @@
     flex-direction: column;
   }
 }
+
+.footer-links {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 20px;
+  font-size: 16px;
+  letter-spacing: normal;
+}
+
+/* Keep the rising signature clear of the form and project cards. */
+:is(.inquiry, .projects-page) + .contact-section {
+  overflow: clip;
+}
