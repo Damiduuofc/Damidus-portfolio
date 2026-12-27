@@ -4,7 +4,7 @@
   min-height: 100dvh;
   padding: max(80px, 10svh) 0 max(24px, env(safe-area-inset-bottom));
   display: grid;
-  grid-template-rows: auto minmax(140px, 1fr) auto auto;
+  grid-template-rows: minmax(140px, 1fr) auto auto;
   gap: clamp(24px, 5svh, 64px);
   text-align: center;
   background: var(--backgroundColor);
@@ -111,22 +111,4 @@
   .contact-credit {
     flex-direction: column;
   }
-}
-.contact-invite {
-  margin: 0;
-  font-size: min(8.8vw, 15svh, 164px);
-  line-height: 1;
-  font-weight: 570;
-  letter-spacing: -.075em;
-}
-.contact-invite span, .contact-invite svg { color: var(--accentColor); }
-.contact-invite svg {
-  vertical-align: middle;
-  margin-left: .1em;
-  transition: transform .3s;
-}
-.contact-invite a:hover svg { transform: translate(6%, -8%); }
-@media (max-width: 700px) {
-  .contact-invite { font-size: 15vw; }
-  .contact-invite span { display: inline-block; }
 }
