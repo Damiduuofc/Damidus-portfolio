@@ -11,6 +11,7 @@ const endpoint = import.meta.env.DEV ? `https://formsubmit.co/ajax/${email}` : "
 export default function ContactPage() {
   usePageMeta("Contact | Damidu Abeysinghe", "Contact Damidu Abeysinghe about web development, design, research and collaboration.", "/contact");
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [draft, setDraft] = useState("");
   const [phone, setPhone] = useState("");
   const flag = phoneFlag(phone);
   const [whatsapp, setWhatsapp] = useState(false);
@@ -38,6 +39,10 @@ export default function ContactPage() {
       setWhatsapp(false);
       setStatus("success");
     } catch {
+      const body = ["name", "email", "phone", "project", "reply", "message"]
+        .filter(key => fields[key])
+        .map(key => `${key}: ${fields[key]}`).join("\n");
+      setDraft(`mailto:${email}?subject=Portfolio%20inquiry&body=${encodeURIComponent(body)}`);
       setStatus("error");
     }
   }
@@ -100,7 +105,7 @@ export default function ContactPage() {
           </button>
           <div role="status">
             {status === "success" && "Thanks! Your message was submitted."}
-            {status === "error" && <>I couldn’t confirm delivery. Your message is still here. You can also email <a href={`mailto:${email}`}>{email}</a>.</>}
+            {status === "error" && <>Delivery wasn’t confirmed. Your message is still here. <a href={draft}>Open it in your email app</a> and send it to {email}.</>}
           </div>
         </form>
         <aside aria-label="Contact details">

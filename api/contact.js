@@ -1,4 +1,5 @@
-const destination = "https://formsubmit.co/ajax/hi@damiduuofc.dev";
+const recipient = "hi@damiduuofc.dev";
+const destination = `https://formsubmit.co/ajax/${recipient}`;
 const page = "https://damiduuofc.dev/contact";
 const limits = { name: 100, email: 254, phone: 24, project: 100, message: 5000, reply: 12 };
 
@@ -27,13 +28,32 @@ export default async function contact(req, res) {
   }
 
   try {
-    const response = await fetch(destination, {
+    // Choose exactly one provider per request. A timeout can happen after acceptance.
+    const key = process.env.RESEND_API_KEY;
+    const subject = "New portfolio inquiry";
+    const response = await fetch(key ? "https://api.resend.com/emails" : destination, {
       method: "POST",
-      headers: { Accept: "application/json", "Content-Type": "application/json", Referer: page },
-      body: JSON.stringify({ ...fields, _subject: "New portfolio inquiry", _template: "table", _url: page }),
+      headers: {
+        Accept: "application/json", "Content-Type": "application/json",
+        ...(key ? { Authorization: `Bearer ${key}` } : { Referer: page }),
+      },
+      body: JSON.stringify(key ? {
+        from: "Portfolio <contact@damiduuofc.dev>",
+        to: [recipient], reply_to: fields.email, subject,
+        text: Object.entries(fields).map(([label, value]) => `${label}: ${value}`).join("\n"),
+      } : { ...fields, _subject: subject, _template: "table", _url: page }),
       signal: AbortSignal.timeout(45000),
     });
-    const result = await response.json();
+    const result = await response.json().catch(() => null);
+    if (!result) {
+      console.error("Contact provider returned an unexpected response", response.status);
+      return fail(502, "unconfirmed");
+    }
+    if (key) {
+      if (response.ok && result.id) return res.status(200).json({ success: true });
+      console.warn("Email API rejected submission", response.status);
+      return fail(502, "rejected");
+    }
     if (/activat|confirm your email/i.test(result.message ?? "")) {
       console.warn("Contact provider requires activation");
       return fail(503, "activation");
