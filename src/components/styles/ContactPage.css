@@ -191,3 +191,8 @@
   .phone-flag { animation: flag-arrive .18s ease-out; }
   @keyframes flag-arrive { from { opacity: 0; scale: .85; } }
 }
+.inquiry .delivery-note {
+  margin: 22px 0 0;
+  font-size: 14px;
+}
+.delivery-note a { text-decoration: underline; }

@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { MdCheck, MdKeyboardArrowDown, MdArrowOutward, MdOutlineEmail, MdOutlinePhone, MdOutlineLocationOn, MdOutlineForum } from "react-icons/md";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { phoneFlag, formatPhone } from "../util/phoneFlag";
@@ -6,11 +6,29 @@ import "./styles/ContactPage.css";
 
 const email = "hi@damiduuofc.dev";
 
-const endpoint = import.meta.env.DEV ? `https://formsubmit.co/ajax/${email}` : "/api/contact";
+const browserEndpoint = `https://formsubmit.co/ajax/${email}`;
+const endpoint = import.meta.env.DEV ? browserEndpoint : "/api/contact";
+
+function emailDraft(fields: Record<string, FormDataEntryValue>) {
+  const body = ["name", "email", "phone", "project", "reply", "message"]
+    .filter(key => fields[key])
+    .map(key => `${key}: ${fields[key]}`).join("\n");
+  return `mailto:${email}?subject=Portfolio%20inquiry&body=${encodeURIComponent(body)}`;
+}
 
 export default function ContactPage() {
   usePageMeta("Contact | Damidu Abeysinghe", "Contact Damidu Abeysinghe about web development, design, research and collaboration.", "/contact");
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [available, setAvailable] = useState(import.meta.env.DEV);
+  useEffect(() => {
+    if (import.meta.env.DEV) return;
+    const controller = new AbortController();
+    fetch(endpoint, { signal: controller.signal })
+      .then(response => response.ok ? response.json() : null)
+      .then(data => setAvailable(data?.available === true))
+      .catch(() => { /* Keep the email app option when the service is unavailable. */ });
+    return () => controller.abort();
+  }, []);
   const [draft, setDraft] = useState("");
   const [phone, setPhone] = useState("");
   const flag = phoneFlag(phone);
@@ -22,6 +40,10 @@ export default function ContactPage() {
     const form = event.currentTarget;
     const fields = Object.fromEntries(new FormData(form));
     if (fields._honey) return;
+    if (!available) {
+      window.location.href = emailDraft(fields);
+      return;
+    }
     setStatus("sending");
     try {
       const response = await fetch(form.action, {
@@ -30,8 +52,9 @@ export default function ContactPage() {
         body: JSON.stringify(fields),
         signal: AbortSignal.timeout(50000),
       });
+      if (!response.ok) throw new Error("Submission failed");
       const result = await response.json();
-      if (!response.ok || String(result.success) !== "true" || /activat|confirm your email/i.test(result.message ?? "")) {
+      if (String(result.success) !== "true" || /activat|confirm your email/i.test(result.message ?? "")) {
         throw new Error("Submission unconfirmed");
       }
       form.reset();
@@ -39,10 +62,7 @@ export default function ContactPage() {
       setWhatsapp(false);
       setStatus("success");
     } catch {
-      const body = ["name", "email", "phone", "project", "reply", "message"]
-        .filter(key => fields[key])
-        .map(key => `${key}: ${fields[key]}`).join("\n");
-      setDraft(`mailto:${email}?subject=Portfolio%20inquiry&body=${encodeURIComponent(body)}`);
+      setDraft(emailDraft(fields));
       setStatus("error");
     }
   }
@@ -92,6 +112,7 @@ export default function ContactPage() {
                 defaultChecked={value === "Email"} onChange={() => setWhatsapp(value === "WhatsApp")} />{value}</label>)}
             </fieldset>
           </fieldset>
+          {!available && <p className="delivery-note">Direct sending is unavailable. Open your email app to review and send your message to <a href={`mailto:${email}`}>{email}</a>.</p>}
           <button type="submit" data-state={status} aria-busy={status === "sending"}
             disabled={status === "sending" || status === "success"}>
             <span className="send-liquid" aria-hidden="true">
@@ -99,7 +120,7 @@ export default function ContactPage() {
                 <path fill="currentColor" d="M0 0 H7 Q20 15 7 30 T7 60 T7 90 T7 120 H0Z" />
               </svg>
             </span>
-            {status === "sending" ? "Sending…" : status === "success" ? "Submitted" : "Send message"}
+            {!available ? "Open email app" : status === "sending" ? "Sending…" : status === "success" ? "Submitted" : "Send message"}
             {status === "success" ? <MdCheck aria-hidden="true" /> :
               status !== "sending" && <MdArrowOutward aria-hidden="true" />}
           </button>
