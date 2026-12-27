@@ -1,10 +1,12 @@
 import { useState, type FormEvent } from "react";
-import { MdKeyboardArrowDown, MdArrowOutward, MdOutlineEmail, MdOutlinePhone, MdOutlineLocationOn, MdOutlineForum } from "react-icons/md";
+import { MdCheck, MdKeyboardArrowDown, MdArrowOutward, MdOutlineEmail, MdOutlinePhone, MdOutlineLocationOn, MdOutlineForum } from "react-icons/md";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { phoneFlag, formatPhone } from "../util/phoneFlag";
 import "./styles/ContactPage.css";
 
 const email = "hi@damiduuofc.dev";
+
+const endpoint = import.meta.env.DEV ? `https://formsubmit.co/ajax/${email}` : "/api/contact";
 
 export default function ContactPage() {
   usePageMeta("Contact | Damidu Abeysinghe", "Contact Damidu Abeysinghe about web development, design, research and collaboration.", "/contact");
@@ -15,7 +17,7 @@ export default function ContactPage() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (status === "sending") return;
+    if (status === "sending" || status === "success") return;
     const form = event.currentTarget;
     const fields = Object.fromEntries(new FormData(form));
     if (fields._honey) return;
@@ -25,7 +27,7 @@ export default function ContactPage() {
         method: "POST",
         headers: { Accept: "application/json", "Content-Type": "application/json" },
         body: JSON.stringify(fields),
-        signal: AbortSignal.timeout(30000),
+        signal: AbortSignal.timeout(50000),
       });
       const result = await response.json();
       if (!response.ok || String(result.success) !== "true" || /activat|confirm your email/i.test(result.message ?? "")) {
@@ -44,8 +46,8 @@ export default function ContactPage() {
     <section className="inquiry" aria-labelledby="inquiry-title">
       <h1 id="inquiry-title">Let’s <em>connect</em></h1>
       <div className="inquiry-layout">
-        <form action={`https://formsubmit.co/ajax/${email}`} method="post" onSubmit={submit}
-          onChange={() => { if (status === "success") setStatus("idle"); }}>
+        <form action={endpoint} method="post" onSubmit={submit}
+          onChange={() => { if (status !== "sending") setStatus("idle"); }}>
           <input type="hidden" name="_subject" value="New portfolio inquiry" />
           <input type="hidden" name="_template" value="table" />
           <input name="_honey" hidden tabIndex={-1} autoComplete="off" />
@@ -85,7 +87,17 @@ export default function ContactPage() {
                 defaultChecked={value === "Email"} onChange={() => setWhatsapp(value === "WhatsApp")} />{value}</label>)}
             </fieldset>
           </fieldset>
-          <button disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send message"} <MdArrowOutward /></button>
+          <button type="submit" data-state={status} aria-busy={status === "sending"}
+            disabled={status === "sending" || status === "success"}>
+            <span className="send-liquid" aria-hidden="true">
+              <svg viewBox="0 0 240 12" preserveAspectRatio="none">
+                <path fill="currentColor" d="M0 6 Q30 -5 60 6 T120 6 T180 6 T240 6 V12 H0Z" />
+              </svg>
+            </span>
+            {status === "sending" ? "Sending…" : status === "success" ? "Submitted" : "Send message"}
+            {status === "success" ? <MdCheck aria-hidden="true" /> :
+              status !== "sending" && <MdArrowOutward aria-hidden="true" />}
+          </button>
           <div role="status">
             {status === "success" && "Thanks! Your message was submitted."}
             {status === "error" && <>I couldn’t confirm delivery. Your message is still here. You can also email <a href={`mailto:${email}`}>{email}</a>.</>}

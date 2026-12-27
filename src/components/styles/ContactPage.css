@@ -104,6 +104,12 @@
 .inquiry-options input { margin: 0; accent-color: #358bff; }
 .inquiry-options label:has(:checked) { border-color: #579bff; background: #579bff25; color: white; }
 .inquiry button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  justify-content: center;
+  min-width: 194px;
+  min-height: 50px;
   margin-top: 28px;
   display: inline-flex;
   align-items: center;
@@ -117,8 +123,46 @@
   font: 550 16px Geist,sans-serif;
   transition: background .25s;
 }
-.inquiry button:hover { background: #85bdff; }
-.inquiry button:disabled { opacity: .7; cursor: progress; }
+.inquiry button:enabled:hover { background: #85bdff; }
+.inquiry button:disabled {
+  cursor: progress;
+  background: #142849;
+  color: white;
+  -webkit-text-fill-color: currentColor;
+  opacity: 1;
+}
+.inquiry button[data-state="success"] { cursor: default; }
+.send-liquid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  color: #1266d6;
+  background: linear-gradient(currentColor, #064baa);
+  transform: translateY(125%);
+  pointer-events: none;
+}
+.send-liquid svg {
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: 0;
+  width: 200%;
+  height: 12px;
+}
+.inquiry button[data-state="sending"] .send-liquid { transform: translateY(28%); }
+.inquiry button[data-state="success"] .send-liquid { transform: translateY(0); }
+@media (prefers-reduced-motion: no-preference) {
+  .send-liquid { transition: transform .35s ease; }
+  .inquiry button[data-state="sending"] .send-liquid {
+    animation: liquid-rise 8s ease-out forwards;
+  }
+  .inquiry button[data-state="sending"] svg { animation: liquid-wave 1.25s linear infinite; }
+  @keyframes liquid-rise {
+    0% { transform: translateY(115%); }
+    15% { transform: translateY(56%); }
+    100% { transform: translateY(18%); }
+  }
+  @keyframes liquid-wave { to { transform: translateX(-50%); } }
+}
 .inquiry [role=status]:not(:empty) { margin-top: 18px; }
 .inquiry [role=status] a { text-decoration: underline; }
 .inquiry aside { display: grid; gap: 25px; font-size: 15px; padding: 24px; color: #c4ccda; }

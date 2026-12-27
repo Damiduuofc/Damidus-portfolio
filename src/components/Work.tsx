@@ -9,6 +9,9 @@ import { workData, type WorkItem } from "../util/Data";
 import "./styles/Work.css";
 
 const count = workData.length;
+const cardScrollVh = 48;
+const finaleHoldVh = 96;
+const totalScrollVh = count * cardScrollVh + finaleHoldVh;
 const turns = Array.from({ length: count + 10 }, (_, i) => i - 5);
 
 function ProjectSpiral({ preview }: { preview: (project: WorkItem) => void }) {
@@ -31,12 +34,12 @@ function ProjectSpiral({ preview }: { preview: (project: WorkItem) => void }) {
       // Native sticky positioning follows touch momentum without JS pin corrections.
       if (mobile) {
         track.classList.add("work-sticky");
-        track.style.height = (100 + count * 48) + "svh";
+        track.style.height = (100 + totalScrollVh) + "svh";
       }
       const cards = [...gallery.querySelectorAll<HTMLElement>(".work-cover")];
       let current = -1;
       const draw = (progress: number) => {
-        const step = progress * count;
+        const step = Math.min(count, progress * totalScrollVh / cardScrollVh);
         const position = Math.min(step, count - 1);
         const next = Math.round(step);
         if (next !== current) {
@@ -76,7 +79,7 @@ function ProjectSpiral({ preview }: { preview: (project: WorkItem) => void }) {
           trigger: gallery,
           pin: true,
           start: "top top",
-          end: () => "+=" + count * window.innerHeight * .48,
+          end: () => "+=" + totalScrollVh * window.innerHeight / 100,
           onUpdate: self => draw(self.progress),
           onRefresh: self => draw(self.progress),
         });
