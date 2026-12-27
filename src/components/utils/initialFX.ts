@@ -60,7 +60,7 @@ export function initialFX() {
     )
     .to(
       "body",
-      { backgroundColor: "#0b080c", duration: 0.5 },
+      { backgroundColor: "#050505", duration: 0.5 },
       1.0
     );
 

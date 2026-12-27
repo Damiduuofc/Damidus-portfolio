@@ -17,8 +17,8 @@
   transform: translateX(-50%);
   background: radial-gradient(
     closest-side,
-    rgba(168, 124, 255, 0.22),
-    rgba(168, 124, 255, 0)
+    rgba(0, 102, 255, 0.22),
+    rgba(0, 102, 255, 0)
   );
   filter: blur(40px);
   pointer-events: none;
@@ -62,7 +62,7 @@
   transform: translateY(-2px);
   color: var(--textColor);
   border-color: var(--accentColor);
-  box-shadow: 0 0 24px rgba(194, 164, 255, 0.25);
+  box-shadow: 0 0 24px rgba(87, 155, 255, 0.25);
 }
 
 /* Category filter pills */
@@ -78,19 +78,19 @@
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   cursor: pointer;
-  color: #a69fae;
+  color: #a1a1aa;
   background: rgba(255, 255, 255, 0.03);
   transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 .projects-filter:hover {
   color: var(--textColor);
-  border-color: rgba(194, 164, 255, 0.4);
+  border-color: rgba(87, 155, 255, 0.4);
 }
 .projects-filter.is-active {
-  color: #0b080c;
+  color: #050505;
   border-color: var(--accentColor);
   background: var(--accentColor);
-  box-shadow: 0 0 20px rgba(194, 164, 255, 0.35);
+  box-shadow: 0 0 20px rgba(87, 155, 255, 0.35);
 }
 .projects-filter:focus-visible {
   outline: 2px solid var(--accentColor);

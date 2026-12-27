@@ -2,8 +2,8 @@
   position: fixed;
   width: 100vw;
   height: var(--vh);
-  /* background-image: linear-gradient(#cbb1ff, #d8c4ff); */
-  background-color: #eae5ec;
+  background: radial-gradient(ellipse at center, #08172c, var(--backgroundColor) 68%);
+  color: #dce8fa;
   z-index: 999999999;
   display: flex;
   place-items: center;
@@ -21,7 +21,7 @@
 }
 .loading-button::before {
   content: "";
-  background-color: #ffffff;
+  background-color: var(--accentColor);
   top: var(--mouse-y);
   left: var(--mouse-x);
   border-radius: 50%;
@@ -52,7 +52,7 @@
   overflow: hidden;
   transition: 0.8s ease-in-out;
   transition-delay: 0.2s;
-  box-shadow: 0px 15px 15px 0px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 0 0 1px #579bff50, 0 10px 36px #0009;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -70,7 +70,7 @@
   overflow: visible;
 }
 .loading-hover {
-  background-color: #a87cff;
+  background-color: var(--accentColor);
   width: 250px;
   height: 120px;
   position: absolute;
@@ -143,7 +143,7 @@
   transform: translate(100%, -50%);
   width: 15px;
   height: 25px;
-  background-color: white;
+  background-color: var(--accentColor);
   animation: blink 1s linear infinite;
 }
 .loading-icon {
@@ -197,7 +197,7 @@
   left: 50%;
   transform: translateX(-50%);
   top: 0;
-  color: var(--backgroundColor);
+  color: var(--textColor);
 }
 .loader-title {
   font-weight: 700;
@@ -263,7 +263,7 @@
   position: relative;
   width: 10px;
   height: 60px;
-  background-color: #000;
+  background-color: #7997bd;
   display: block;
 }
 .loaderGame-line:nth-child(2n) {
@@ -278,7 +278,7 @@
   width: 15px;
   height: 15px;
   border-radius: 50%;
-  background-color: #a87cff;
+  background-color: var(--accentColor);
   animation: ball25 7s infinite;
   transform: translateY(10px);
   animation-timing-function: cubic-bezier(0.3, 1.18, 0.63, 1.28);
@@ -289,7 +289,7 @@
   left: 0;
   width: 100%;
   transform: translateY(-50%);
-  color: var(--backgroundColor);
+  color: #465d7d;
   font-size: 60px;
   font-weight: 600;
   text-transform: uppercase;
@@ -302,7 +302,7 @@
   content: "";
   width: 20px;
   height: 20px;
-  background-color: var(--backgroundColor);
+  background-color: var(--accentColor);
   position: absolute;
   top: 50%;
   border-radius: 50px;

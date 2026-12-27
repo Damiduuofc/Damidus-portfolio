@@ -6,7 +6,7 @@
   display: grid;
   place-items: center;
   padding: 70px 80px;
-  background: rgba(8, 6, 10, 0.94);
+  background: rgba(5, 5, 5, 0.94);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   animation: photo-viewer-fade 0.25s ease;
@@ -31,10 +31,10 @@
   justify-content: space-between;
   gap: 16px;
   font-size: 14px;
-  color: #d9d4de;
+  color: #e0e5ed;
 }
 .photo-viewer-count {
-  color: #8f8a96;
+  color: #a1a1aa;
   font-variant-numeric: tabular-nums;
 }
 .photo-viewer-btn {
@@ -52,7 +52,7 @@
   transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 .photo-viewer-btn:hover {
-  background: rgba(194, 164, 255, 0.14);
+  background: rgba(87, 155, 255, 0.14);
   border-color: var(--accentColor);
 }
 .photo-viewer-btn:focus-visible {

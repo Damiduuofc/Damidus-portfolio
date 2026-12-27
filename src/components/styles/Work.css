@@ -12,7 +12,7 @@
   font-weight: 630;
 }
 .projects-header .projects-title span {
-  background: linear-gradient(135deg, #f5eaff, var(--accentColor));
+  background: linear-gradient(135deg, #ffffff, var(--accentColor));
   background-clip: text;
   color: transparent;
 }
@@ -28,7 +28,7 @@
 
 .work-cta:hover {
   background: var(--accentColor);
-  color: #130c1e;
+  color: #050505;
 }
 
 .work-stage {
@@ -36,16 +36,16 @@
   height: 100svh;
   overflow: clip;
   isolation: isolate;
-  background: radial-gradient(ellipse at center, #251639, #100b19 56%, var(--backgroundColor) 82%);
+  background: radial-gradient(ellipse at center, #071c39, #020914 56%, var(--backgroundColor) 82%);
 }
 .work-light {
   position: absolute;
   width: 100%;
   height: 100%;
-  stroke: #bc8aff;
+  stroke: #4095ff;
   stroke-opacity: .24;
   fill: none;
-  filter: blur(3px) drop-shadow(0 0 12px #964bff);
+  filter: blur(3px) drop-shadow(0 0 12px #0066ff);
   mask-image: linear-gradient(transparent, black 18%, black 80%, transparent);
 }
 #work-title {
@@ -56,7 +56,7 @@
   margin: 0;
   z-index: 40;
   font-size: min(18vw, 28svh);
-  text-shadow: 0 3px 24px #0b080c;
+  text-shadow: 0 3px 24px #050505;
   white-space: nowrap;
   letter-spacing: -.08em;
   font-weight: 520;
@@ -95,7 +95,7 @@
   z-index: 108;
   display: grid;
   place-items: center;
-  background: #080510ad;
+  background: #050505ad;
   font: italic min(12vw, 19svh) Georgia, serif;
   letter-spacing: -.075em;
   visibility: hidden;
@@ -134,7 +134,7 @@
   .work-cover img { transition: none; }
 }
 .project-preview {
-  background: #16111b;
+  background: #101317;
   color: var(--textColor);
   width: min(92vw, 1140px);
   max-height: 86dvh;
@@ -144,7 +144,7 @@
   overscroll-behavior: contain;
   cursor: auto;
 }
-.project-preview::backdrop { background: #09060bd9; backdrop-filter: blur(12px); }
+.project-preview::backdrop { background: #050505d9; backdrop-filter: blur(12px); }
 .project-preview article {
   display: grid;
   grid-template-columns: 56% 1fr;
@@ -156,7 +156,7 @@
   right: 12px;
   border-radius: 50%;
   border: 1px solid #ffffff40;
-  background: #16111b;
+  background: #101317;
   color: white;
   display: grid;
   place-items: center;
@@ -169,7 +169,7 @@
 .project-preview article > div { padding: 54px 7% 32px; }
 .project-preview small { color: var(--accentColor); }
 .project-preview h3 { font-size: clamp(28px, 3vw, 46px); line-height: 1.06; letter-spacing: -.05em; margin: 10px 0; }
-.project-preview p { color: #c8c0ce; }
+.project-preview p { color: #c7cbd3; }
 .project-preview .work-cta { width: fit-content; margin-top: 24px; }
 @media (max-width: 800px) {
   .project-preview article { grid-template-columns: 1fr; }

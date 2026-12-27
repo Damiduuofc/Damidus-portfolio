@@ -65,8 +65,8 @@
       110deg,
       transparent 35%,
       #a1caff99 44%,
-      #f7eeff 50%,
-      #ffc4f580 56%,
+      #ffffff 50%,
+      #76b6ff80 56%,
       transparent 65%
     );
     animation: signature-sheen 5.5s linear infinite;
@@ -104,7 +104,7 @@
   display: flex;
   justify-content: space-between;
   gap: 4px;
-  color: #b6afbd;
+  color: #c7cbd3;
   font-size: clamp(12px, 1vw, 16px);
 }
 @media (max-width: 700px) {

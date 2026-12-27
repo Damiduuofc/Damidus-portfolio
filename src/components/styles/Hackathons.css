@@ -1,8 +1,8 @@
 /* Shares the editorial layout of the Publications section */
 .hackathons-section {
   --hackLine: rgba(255, 255, 255, 0.1);
-  --hackMuted: #8f8a96;
-  --hackText: #d9d4de;
+  --hackMuted: #a1a1aa;
+  --hackText: #e0e5ed;
   position: relative;
   margin: auto;
   padding: 120px 0 60px;
@@ -88,7 +88,7 @@
   align-self: flex-start;
   padding: 5px 12px;
   border-radius: 999px;
-  background: rgba(194, 164, 255, 0.12);
+  background: rgba(87, 155, 255, 0.12);
   color: var(--accentColor);
   font-size: 12px;
   font-weight: 500;
@@ -153,15 +153,15 @@
   margin-left: -10px;
   border-radius: 50%;
   border: 2px solid var(--backgroundColor);
-  background: #241d2e;
-  color: #e5dcf5;
+  background: #191b20;
+  color: #e0e5ed;
   font-size: 13px;
   font-weight: 500;
 }
 .hack-avatars span:first-child {
   margin-left: 0;
   background: var(--accentColor);
-  color: #140f1a;
+  color: #050505;
 }
 .hack-team-logo {
   flex-shrink: 0;
@@ -209,7 +209,7 @@
   border: 0;
   border-radius: 14px;
   overflow: hidden;
-  background: #17131b;
+  background: #101317;
   cursor: zoom-in;
 }
 .hack-photo:first-child {
@@ -374,7 +374,7 @@
   .hack-gallery::before, .hack-gallery::after {
     content: "";
     grid-column: 1 / -1;
-    background: repeating-linear-gradient(90deg, #74697f 0 7px, transparent 7px 14px);
+    background: repeating-linear-gradient(90deg, #a1a1aa 0 7px, transparent 7px 14px);
     opacity: .6;
   }
   .hack-gallery::before {
@@ -405,7 +405,7 @@
     padding: 44px 16px 14px;
     font-size: 14px;
     font-weight: 500;
-    background: linear-gradient(transparent, #090610df);
+    background: linear-gradient(transparent, #050505df);
   }
   .hack-photo-caption svg {
     font-size: 20px;

@@ -4,10 +4,10 @@ import "./styles/ProjectBanner.css";
 
 const art: Record<string, [string, string, string, string]> = {
   1: ["Care101", "Hospital dashboard", "#092443", "#4088bb"],
-  2: ["Rotaract", "KDUSC club website", "#480724", "#dc3473"],
+  2: ["Rotaract", "KDUSC club website", "#101d32", "#387bb8"],
   3: ["Viyana", "Café & family restaurant", "#382116", "#bf8440"],
   4: ["Care101", "Mobile health app", "#003658", "#12bddc"],
-  5: ["Care101", "Interface design", "#31174e", "#a77cea"],
+  5: ["Care101", "Interface design", "#051934", "#358aff"],
   6: ["Coffee & Joy", "Café website", "#30140e", "#ae6543"],
   7: ["Students", "Student management system", "#063739", "#20b3a0"],
   8: ["MiniMart", "KDU point of sale", "#152d27", "#80b160"],
@@ -16,7 +16,7 @@ const art: Record<string, [string, string, string, string]> = {
 
 export default function ProjectBanner({ project }: { project: WorkItem }) {
   const [name, caption, base, light] = art[project.id] ??
-    [project.title, project.category, "#281945", "#9465bb"];
+    [project.title, project.category, "#071c39", "#579bff"];
   return (
     <div className="project-banner" data-art={project.id}
       style={{ "--base": base, "--light": light } as CSSProperties}>

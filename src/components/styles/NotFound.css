@@ -34,7 +34,7 @@
   font-size: 16px;
   line-height: 1.6;
   font-weight: 300;
-  color: #8f8a96;
+  color: #a1a1aa;
 }
 .not-found-home {
   display: inline-flex;
@@ -48,5 +48,5 @@
   transition: background-color 0.25s ease;
 }
 .not-found-home:hover {
-  background: rgba(194, 164, 255, 0.1);
+  background: rgba(87, 155, 255, 0.1);
 }

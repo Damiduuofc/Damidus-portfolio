@@ -207,7 +207,7 @@ const Navbar = () => {
           aria-label="Damidu Abeysinghe Home"
         >
           <span style={{ color: "#ffffff", fontSize: "1.5rem", fontWeight: "bold" }}>{"<D"}</span>
-          <span style={{ color: "#c2a4ff", fontSize: "1.5rem", fontWeight: "bold" }}>{"A/>"}</span>
+          <span style={{ color: "var(--accentColor)", fontSize: "1.5rem", fontWeight: "bold" }}>{"A/>"}</span>
         </a>
 
         <nav aria-label="Main" className="desktop-nav">

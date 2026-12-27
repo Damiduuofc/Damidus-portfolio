@@ -7,7 +7,7 @@
     </mask>
   </defs>
   <!-- The interface -->
-  <rect x="6" y="6" width="42" height="42" rx="10" stroke="#EAE5EC" stroke-width="5" mask="url(#bi-cut)"/>
+  <rect x="6" y="6" width="42" height="42" rx="10" stroke="#FFFFFF" stroke-width="5" mask="url(#bi-cut)"/>
   <!-- The cursor, reaching beyond it -->
-  <path d="M29 24L29 56L37.6 48L43.3 60.6L49.6 57.7L43.9 45.1L55.4 45.1Z" fill="#C2A4FF" stroke="#C2A4FF" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M29 24L29 56L37.6 48L43.3 60.6L49.6 57.7L43.9 45.1L55.4 45.1Z" fill="#579BFF" stroke="#579BFF" stroke-width="2" stroke-linejoin="round"/>
 </svg>

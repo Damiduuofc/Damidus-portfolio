@@ -52,7 +52,7 @@ const groups = [
       ["Express.js", SiExpress, "#fff"],
       ["REST APIs", FiServer, "#68b9e0"],
       ["Socket.IO", SiSocketdotio, "#fff"],
-      ["Real-time communication", FiRadio, "#ae8aff"],
+      ["Real-time communication", FiRadio, "var(--accentColor)"],
       ["API integration", FiLink, "#ff846a"],
     ],
   },

@@ -1,5 +1,5 @@
 .about-section {
-  --aboutLine: rgba(234, 229, 236, 0.1);
+  --aboutLine: rgba(255, 255, 255, 0.1);
   position: relative;
   width: var(--cWidth);
   max-width: 1920px;
@@ -17,7 +17,7 @@
   width: 60vw;
   max-width: 900px;
   aspect-ratio: 1;
-  background: radial-gradient(circle, rgba(194, 164, 255, 0.16), transparent 62%);
+  background: radial-gradient(circle, rgba(87, 155, 255, 0.16), transparent 62%);
   filter: blur(40px);
   pointer-events: none;
   z-index: -1;
@@ -33,14 +33,14 @@
 .about-poster-border {
   border-radius: 24px;
   padding: 1px;
-  background: linear-gradient(160deg, rgba(194, 164, 255, 0.35), rgba(234, 229, 236, 0.06) 45%);
+  background: linear-gradient(160deg, rgba(87, 155, 255, 0.35), rgba(255, 255, 255, 0.06) 45%);
 }
 .about-poster-frame {
   position: relative;
   aspect-ratio: 4 / 5;
   overflow: hidden;
   border-radius: 23px;
-  background: #0d0a10;
+  background: #050505;
 }
 .about-poster-media {
   position: absolute;
@@ -58,7 +58,7 @@
 .about-poster-fade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 55%, rgba(11, 8, 12, 0.85) 100%);
+  background: linear-gradient(180deg, transparent 55%, rgba(5, 5, 5, 0.85) 100%);
   pointer-events: none;
 }
 .about-poster-head {
@@ -72,7 +72,7 @@
   font-size: 11px;
   letter-spacing: 3px;
   text-transform: uppercase;
-  color: rgba(234, 229, 236, 0.7);
+  color: rgba(255, 255, 255, 0.7);
 }
 .about-poster-head span:first-child {
   color: var(--accentColor);
@@ -90,7 +90,7 @@
   font-size: 11px;
   letter-spacing: 3px;
   text-transform: uppercase;
-  color: rgba(234, 229, 236, 0.65);
+  color: rgba(255, 255, 255, 0.65);
   margin-bottom: 6px;
 }
 .about-poster-name strong {
@@ -120,7 +120,7 @@
   padding: 0;
   border: 0;
   border-radius: 4px;
-  background: rgba(234, 229, 236, 0.2);
+  background: rgba(255, 255, 255, 0.2);
   cursor: pointer;
   transition: width 0.4s, background 0.4s;
 }
@@ -164,7 +164,7 @@
   font-weight: inherit;
 }
 .about-statement strong:first-of-type {
-  color: #e1fa97;
+  color: #ecf6ff;
 }
 .about-statement .about-rw,
 .about-summary .about-rw {
@@ -179,7 +179,17 @@
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 10px 14px #0006);
+  --icon-tone: saturate(.9);
+  filter: var(--icon-tone) drop-shadow(0 10px 14px #0006);
+}
+.about-float img:is([src$="/book.webp"], [src$="/code.webp"], [src$="/goal.webp"], [src$="/laptop.webp"]) {
+  --icon-tone: hue-rotate(-48deg) saturate(1.12);
+}
+.about-float img:is([src$="/smile.webp"], [src$="/health.webp"]) {
+  --icon-tone: hue-rotate(28deg) saturate(.92);
+}
+.about-float img[src$="/spark.webp"] {
+  --icon-tone: hue-rotate(-32deg);
 }
 .about-float--code { top: 12%; left: 5%; }
 .about-float--spark { top: 9%; right: 7%; }
@@ -202,7 +212,7 @@
   display: block;
 }
 .about-chapter {
-  --chapter: #c6adff;
+  --chapter: #82bbff;
   position: relative;
   display: grid;
   justify-items: center;
@@ -211,9 +221,9 @@
   min-height: 92svh;
   text-align: center;
 }
-.about-chapter:nth-child(2) { --chapter: #ffda80; }
-.about-chapter:nth-child(3) { --chapter: #ff9dc4; }
-.about-chapter:nth-child(4) { --chapter: #e1fa97; }
+.about-chapter:nth-child(2) { --chapter: #c3e1ff; }
+.about-chapter:nth-child(3) { --chapter: #82bbff; }
+.about-chapter:nth-child(4) { --chapter: #ecf6ff; }
 .about-chapter .about-story-label,
 .about-chapter strong {
   margin: 0;
@@ -267,7 +277,7 @@
 
 @media (max-width: 767px) {
   .about-float img {
-    filter: none;
+    filter: var(--icon-tone);
   }
 }
 
@@ -383,9 +393,9 @@
     width: 132%;
     height: 84svh;
     border-radius: 50%;
-    border-top: 1px solid #e0ccff;
-    box-shadow: 0 -6px 28px #b380ff66, inset 0 8px 42px #b380ff55;
-    background: linear-gradient(#251733, var(--backgroundColor) 26%);
+    border-top: 1px solid #c3e1ff;
+    box-shadow: 0 -6px 28px #579bff66, inset 0 8px 42px #579bff55;
+    background: linear-gradient(#071c39, var(--backgroundColor) 26%);
     mask-image: linear-gradient(to bottom, black 0%, transparent 40%);
   }
   .about-horizon i {
@@ -395,7 +405,7 @@
     line-height: 1.4;
     border-radius: 50%;
     background: var(--backgroundColor);
-    color: #e1fa97;
+    color: #ecf6ff;
     font-size: clamp(24px, 2.5vw, 40px);
     font-style: normal;
     text-align: center;

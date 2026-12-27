@@ -18,7 +18,7 @@
 .pcard:hover .pcard-body svg { color: var(--accentColor); }
 .pcard-description {
   margin: 0;
-  color: #cfc8d6;
+  color: #c7cbd3;
   font-size: 15px;
   line-height: 1.55;
 }
@@ -34,7 +34,7 @@
   font-size: 12px;
   padding: 5px 11px;
   border-radius: 999px;
-  color: #cfc8d6;
+  color: #c7cbd3;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
   transition: border-color 0.3s ease, color 0.3s ease;
@@ -61,14 +61,14 @@ body:has(.project-dialog[open]) {
   max-height: 90dvh;
   margin: auto;
   padding: 0;
-  border: 1px solid #c2a4ff45;
+  border: 1px solid #579bff45;
   border-radius: 24px;
   color: var(--textColor);
-  background: #151018;
+  background: #101317;
   overscroll-behavior: contain;
 }
 .project-dialog::backdrop {
-  background: #07050acc;
+  background: #050505cc;
   backdrop-filter: blur(8px);
 }
 .project-panel {
@@ -92,7 +92,7 @@ body:has(.project-dialog[open]) {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: #201a26;
+  background: #191b20;
   border: 1px solid #ffffff30;
   color: white;
   font-size: 24px;
@@ -122,13 +122,13 @@ body:has(.project-dialog[open]) {
   padding: 12px 20px;
   border-radius: 30px;
   background: var(--accentColor);
-  color: #100b15;
+  color: #101317;
   font-weight: 600;
 }
 .project-info a:hover,
 .project-close:hover {
   background: white;
-  color: #100b15;
+  color: #101317;
 }
 @media (max-width: 700px) {
   .project-panel {

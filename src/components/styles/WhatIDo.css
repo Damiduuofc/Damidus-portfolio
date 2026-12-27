@@ -31,7 +31,7 @@
   position: absolute;
   inset: -18% 0;
   z-index: -1;
-  background: radial-gradient(ellipse closest-side, #9058ff20, transparent);
+  background: radial-gradient(ellipse closest-side, #579bff20, transparent);
   pointer-events: none;
 }
 .stack-group h3 {
@@ -47,7 +47,7 @@
 .stack-group p {
   margin: 20px auto 0;
   max-width: 32ch;
-  color: #c5c1ce;
+  color: #c7cbd3;
   font-size: clamp(18px, 2.2vw, 32px);
   line-height: 1.32;
   letter-spacing: -.03em;
@@ -113,7 +113,7 @@
   display: none;
 }
 .stack-story .stack-scenes {
-  background: radial-gradient(ellipse closest-side, #9058ff20, transparent);
+  background: radial-gradient(ellipse closest-side, #579bff20, transparent);
 }
 
 .stack-group .stack-services {

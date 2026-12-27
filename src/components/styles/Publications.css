@@ -1,7 +1,7 @@
 .publications-section {
   --pubLine: rgba(255, 255, 255, 0.1);
-  --pubMuted: #8f8a96;
-  --pubText: #d9d4de;
+  --pubMuted: #a1a1aa;
+  --pubText: #e0e5ed;
   position: relative;
   margin: auto;
   padding: 140px 0 60px;
@@ -159,7 +159,7 @@
   border: 0;
   border-radius: 14px;
   overflow: hidden;
-  background: #17131b;
+  background: #101317;
   cursor: zoom-in;
 }
 .pub-photo img {
@@ -246,7 +246,7 @@
   border-radius: 999px;
   border: 1px solid var(--pubLine);
   background: transparent;
-  color: #eae5ec;
+  color: #ffffff;
   font: inherit;
   font-size: 14px;
   cursor: pointer;
@@ -255,7 +255,7 @@
 .pub-action:hover,
 .pub-action.is-open {
   border-color: var(--accentColor);
-  background: rgba(194, 164, 255, 0.08);
+  background: rgba(87, 155, 255, 0.08);
   color: #fff;
 }
 .pub-action:focus-visible {
@@ -445,9 +445,9 @@ a.pub-action:hover .pub-action-icon {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: clamp(330px, 102vw, 490px) 116px auto;
-    background: linear-gradient(130deg, #312440, #18141f 85%);
+    background: linear-gradient(130deg, #253043, #101317 85%);
     border-radius: 24px;
-    box-shadow: 0 16px 48px #7846c21a;
+    box-shadow: 0 16px 48px #579bff1a;
   }
   .pub-photos {
     display: contents;
@@ -472,10 +472,10 @@ a.pub-action:hover .pub-action-icon {
     flex-direction: column;
     justify-content: flex-end;
     padding: 20px;
-    background: linear-gradient(transparent 34%, #100b2080 55%, #1c1527 100%);
+    background: linear-gradient(transparent 34%, #10131780 55%, #191b20 100%);
   }
   .pub-preview span {
-    color: #dfc5ff;
+    color: #c3e1ff;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: .15em;
@@ -493,7 +493,7 @@ a.pub-action:hover .pub-action-icon {
     inset: 12px 12px auto auto;
     font-size: 0;
     padding: 10px;
-    background: #100c21a8;
+    background: #101317a8;
     border-radius: 50%;
     gap: 0;
   }
@@ -507,7 +507,7 @@ a.pub-action:hover .pub-action-icon {
     margin-right: 6%;
     border-radius: 5px;
     rotate: 8deg;
-    box-shadow: -4px 4px #b998df, -8px 8px #735192;
+    box-shadow: -4px 4px #82bbff, -8px 8px #41658f;
   }
   .pub-photo:nth-child(2) .pub-photo-caption {
     display: none;
@@ -544,7 +544,7 @@ a.pub-action:hover .pub-action-icon {
     background: var(--accentColor);
     border: none;
     border-radius: 14px;
-    color: #180f24;
+    color: #101317;
     font: inherit;
     font-weight: 600;
     font-size: 15px;
@@ -570,12 +570,12 @@ body:has(.paper-dialog[open]) {
   padding: 0;
   border: none;
   border-radius: 24px 24px 0 0;
-  background: #17141c;
-  color: #faf8fc;
+  background: #101317;
+  color: #ffffff;
   font: inherit;
 }
 .paper-dialog::backdrop {
-  background: rgb(5 3 10 / 74%);
+  background: rgb(5 5 5 / 74%);
   backdrop-filter: blur(5px);
 }
 .paper-dialog article {
@@ -610,7 +610,7 @@ body:has(.paper-dialog[open]) {
   width: 38px;
   height: 4px;
   border-radius: 4px;
-  background: #89848f;
+  background: #a1a1aa;
 }
 .paper-dialog header:active {
   cursor: grabbing;
@@ -732,7 +732,7 @@ body:has(.paper-dialog[open]) {
     gap: 0;
     padding: 9px;
     border-radius: 50%;
-    background: #100c2199;
+    background: #10131799;
     opacity: 0;
     transition: opacity .2s;
   }

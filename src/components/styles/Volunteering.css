@@ -1,6 +1,6 @@
 /* Shares the editorial header of the Publications section */
 .volunteering-section {
-  --volMuted: #8f8a96;
+  --volMuted: #a1a1aa;
   --volCardW: 240px;
   --volCardH: 150px;
   --volLogoW: 170px;
@@ -96,7 +96,7 @@
   justify-content: center;
   gap: 10px;
   padding: 18px 22px;
-  background: rgba(16, 11, 20, 0.94);
+  background: rgba(17, 17, 20, 0.94);
   border: 1px solid var(--accentColor);
   border-radius: inherit;
   color: var(--textColor);
