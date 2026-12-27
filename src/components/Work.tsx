@@ -1,153 +1,135 @@
-import ProjectBanner from "./ProjectBanner";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ScrollSmoother } from "gsap/ScrollSmoother";
 import { Link } from "react-router-dom";
-import { MdArrowForward, MdArrowOutward } from "react-icons/md";
+import { useGSAP } from "@gsap/react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { MdArrowOutward, MdClose } from "react-icons/md";
 import { workData, type WorkItem } from "../util/Data";
 import "./styles/Work.css";
 
-function ProjectRow({ projects, reverse = false }: { projects: WorkItem[]; reverse?: boolean }) {
-  const ref = useRef<HTMLDivElement>(null);
+const count = workData.length;
+const turns = Array.from({ length: count + 10 }, (_, i) => i - 5);
 
-  useEffect(() => {
-    const row = ref.current!;
-    const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    let visible = false;
-    let hovered = false;
-    let touching = false;
-    let resumeAt = 0;
-    const track = row.querySelector<HTMLElement>(".work-track")!;
-    let animation: Animation | undefined;
-    const speed = reverse ? 48 : 54;
-    let timer = 0;
-    const update = () => {
-      window.clearTimeout(timer);
-      if (!animation) return;
-      if (!visible || hovered || touching || row.matches(":focus-within")) {
-        // Hold the current frame instead of advancing to the pending pause frame.
-        const time = animation.currentTime;
-        animation.pause();
-        if (time !== null) animation.currentTime = time;
-        return;
-      }
-      const wait = resumeAt - performance.now();
-      if (wait > 0) {
-        timer = window.setTimeout(update, wait);
-        return;
-      }
-      // Fold native keyboard scrolling into the animation before resuming.
-      if (row.scrollLeft) {
-        const time = Number(animation.currentTime);
-        const duration = Number(animation.effect?.getTiming().duration);
-        const delta = row.scrollLeft * 1000 / speed;
-        animation.currentTime = (time + (reverse ? -delta : delta) + duration) % duration;
-        row.scrollLeft = 0;
-      }
-      animation.play();
-    };
-    const measure = () => {
-      const width = track.getBoundingClientRect().width / 2;
-      const duration = width / speed * 1000;
-      if (!motion.matches && animation?.effect?.getTiming().duration === duration) return;
-      const progress = animation?.effect?.getComputedTiming().progress ?? 0;
-      animation?.cancel();
-      if (motion.matches) {
-        animation = undefined;
-        return;
-      }
-      if (!duration) return;
-      animation = track.animate(
-        [{ transform: "translate3d(0,0,0)" }, { transform: "translate3d(-50%,0,0)" }],
-        { duration, iterations: Infinity, direction: reverse ? "reverse" : "normal" }
-      );
-      animation.currentTime = (reverse ? 1 - progress : progress) * duration;
-      update();
-    };
-    const resize = new ResizeObserver(measure);
-    resize.observe(track);
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      update();
+function ProjectSpiral({ preview }: { preview: (project: WorkItem) => void }) {
+  const stage = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState<number | null>(null);
+  const hold = useRef<number>();
+  const cancel = () => window.clearTimeout(hold.current);
+  useEffect(() => cancel, []);
+
+  useGSAP(() => {
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      const cards = [...stage.current!.querySelectorAll<HTMLElement>(".work-cover")];
+      const draw = (progress: number) => {
+        const step = progress * count;
+        const position = Math.min(step, count - 1);
+        setActive(Math.round(step));
+        cards.forEach((card, i) => {
+          const distance = turns[i] - position;
+          const offset = Math.abs(distance);
+          card.hidden = offset >= 5;
+          if (card.hidden) return;
+          const angle = distance * .93;
+          const depth = (1 + Math.cos(angle)) / 2;
+          const x = 105 * Math.sin(angle);
+          const y = -distance * 35;
+          card.style.transform = `translate(-50%, -50%) translate(${x}%, ${y}%) perspective(1000px) rotateY(${-50 * Math.sin(angle)}deg) scale(${.51 + .49 * depth})`;
+          card.style.zIndex = String(Math.round(100 * depth));
+          card.style.opacity = String(Math.min(1, 5 - offset) * (.52 + depth * .48));
+        });
+      };
+      draw(0);
+      ScrollTrigger.create({
+        trigger: stage.current,
+        pin: true,
+        start: "top top",
+        end: () => "+=" + count * window.innerHeight * .48,
+        onUpdate: self => draw(self.progress),
+        onRefresh: self => draw(self.progress),
+      });
+      return () => {
+        setActive(null);
+        cards.forEach(card => {
+          card.hidden = false;
+          card.removeAttribute("style");
+        });
+      };
     });
-    observer.observe(row);
-    const events = new AbortController();
-    const { signal } = events;
-    motion.addEventListener("change", measure, { signal });
-    row.addEventListener("focusin", update, { signal });
-    row.addEventListener("focusout", () => queueMicrotask(update), { signal });
-    row.addEventListener("pointerenter", e => { hovered = e.pointerType === "mouse"; update(); }, { signal });
-    row.addEventListener("pointerleave", () => { hovered = false; update(); }, { signal });
-    // Scrub the same timeline during horizontal swipes. Vertical page
-    // scrolling must not rebase the track onto rounded native scroll offsets.
-    let startX = 0;
-    let startY = 0;
-    let startTime = 0;
-    row.addEventListener("touchstart", e => {
-      startX = e.touches[0].clientX;
-      startY = e.touches[0].clientY;
-    }, { signal, passive: true });
-    row.addEventListener("touchmove", e => {
-      if (!animation || e.touches.length !== 1) return;
-      const dx = e.touches[0].clientX - startX;
-      if (!touching) {
-        if (Math.abs(dx) < Math.max(6, Math.abs(e.touches[0].clientY - startY))) return;
-        touching = true;
-        update();
-        startTime = Number(animation.currentTime);
-      }
-      const duration = Number(animation.effect?.getTiming().duration);
-      const delta = dx * 1000 / speed;
-      animation.currentTime = (startTime + (reverse ? delta : -delta) + duration) % duration;
-    }, { signal, passive: true });
-    const release = () => {
-      if (!touching) return;
-      touching = false;
-      resumeAt = performance.now() + 2000;
-      update();
-    };
-    row.addEventListener("touchend", release, { signal });
-    row.addEventListener("touchcancel", release, { signal });
-    return () => {
-      observer.disconnect();
-      events.abort();
-      resize.disconnect();
-      window.clearTimeout(timer);
-      animation?.cancel();
-    };
-  }, [reverse]);
+    return () => media.revert();
+  }, { scope: stage });
 
   return (
-    <div className="work-row" ref={ref}>
-      <div className="work-track">
-        {[false, true].map(clone => (
-          <div className="work-lap" key={String(clone)} aria-hidden={clone || undefined}>
-            {projects.map(project => (
-              <a key={project.id} className="work-cover" href={project.link}
-                target="_blank" rel="noopener noreferrer" tabIndex={clone ? -1 : 0}
-                aria-label={project.title} data-cursor="disable">
-                <ProjectBanner project={project} />
-                <div className="work-caption">
-                  <h3>{project.title}</h3>
-                  <small>{project.tools}</small>
-                </div>
-                <div className="work-go" aria-hidden="true"><MdArrowOutward /></div>
-              </a>
-            ))}
-          </div>
+    <div className="work-stage" ref={stage}>
+      <svg className="work-light" viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        {Array.from({length: 22}, (_, i) => (
+          <path key={i} d={`M${-200+i*14} 960 Q 130 220 ${1180+i*18} -100 M${-60+i*9} -100 Q 300 780 ${1440+i*28} 670 M${680+i*13} 1040 Q 780 350 1550 ${100+i*14}`} />
         ))}
-      </div>
+      </svg>
+      <h2 id="work-title">My <span>Work</span></h2>
+      {turns.map(index => {
+        const project = workData[(index + count) % count];
+        const clone = index < 0 || index >= count;
+        return (
+          <button type="button" key={index} className="work-cover"
+            data-copy={clone || undefined}
+            aria-hidden={clone || undefined}
+            tabIndex={clone || (active !== null && index !== active) ? -1 : 0}
+            aria-label={project.title} aria-haspopup="dialog"
+            onPointerDown={e => {
+              cancel();
+              if (e.button === 0) hold.current = window.setTimeout(() => preview(project), 420);
+            }}
+            onPointerLeave={cancel} onPointerCancel={cancel} onPointerUp={cancel}
+            onClick={() => preview(project)}>
+            <img src={project.image} alt={project.alt ?? project.title}
+              width={project.width} height={project.height} loading="lazy" draggable={false} />
+          </button>
+        );
+      })}
+      <Link className="work-finale" to="/projects" aria-label="View all projects"
+        data-visible={active === count}>
+        <span>View all</span>
+      </Link>
     </div>
   );
 }
 
 export default function Work() {
+  const [selected, setSelected] = useState<WorkItem>();
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    if (!selected) return;
+    const modal = dialog.current!;
+    const smoother = ScrollSmoother.get();
+    smoother?.paused(true);
+    modal.showModal();
+    return () => {
+      modal.close();
+      smoother?.paused(false);
+    };
+  }, [selected]);
   return (
     <section className="work-section" id="work" aria-labelledby="work-title">
-      <div className="work-header section-container" data-reveal="up">
-        <h2 id="work-title">My <span>Work</span></h2>
-        <Link className="work-cta" to="/projects" data-cursor="disable">All projects <MdArrowForward /></Link>
-      </div>
-      <ProjectRow projects={workData.slice(0, 4)} />
-      <ProjectRow projects={workData.slice(4)} reverse />
+      <ProjectSpiral preview={setSelected} />
+      <dialog className="project-preview" ref={dialog} aria-labelledby="preview-title"
+        onClose={() => setSelected(undefined)}
+        onClick={e => { if (e.target === e.currentTarget) dialog.current?.close(); }}>
+        {selected && <article>
+          <button type="button" aria-label="Close preview" onClick={() => dialog.current?.close()}><MdClose /></button>
+          <img src={selected.image} alt={selected.alt ?? selected.title} />
+          <div>
+            <small>{selected.category}</small>
+            <h3 id="preview-title">{selected.title}</h3>
+            <p>{selected.description}</p>
+            <p>{selected.tools}</p>
+            <a className="work-cta" href={selected.link} target="_blank" rel="noopener noreferrer">
+              {selected.link?.includes("github.com") ? "View code" : selected.link?.includes("figma.com") ? "View design" : "Visit website"} <MdArrowOutward />
+            </a>
+          </div>
+        </article>}
+      </dialog>
     </section>
   );
 }

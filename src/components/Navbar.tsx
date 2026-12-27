@@ -26,8 +26,31 @@ const Navbar = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const header = headerRef.current!;
+    const update = () => {
+      if (!desktop.matches) return;
+      const progress = Math.min(1, Math.max(0, (window.scrollY / window.innerHeight - .7) / .6));
+      header.style.setProperty("--compact", String(progress));
+      header.classList.toggle("has-scroll", window.scrollY > 16);
+    };
+    const resize = () => {
+      if (desktop.matches) setMenuOpen(false);
+      update();
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", resize);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", resize);
+    };
+  }, []);
 
   // Freeze page scroll behind the mobile menu; move focus into it, keep Tab
   // cycling between the menu and its close button, Escape closes it and hands
@@ -174,7 +197,7 @@ const Navbar = () => {
 
   return (
     <>
-      <header className="header">
+      <header ref={headerRef} className="header">
         {/* Fixed Logo Section */}
         <a
           href="/#"
@@ -187,27 +210,23 @@ const Navbar = () => {
           <span style={{ color: "#c2a4ff", fontSize: "1.5rem", fontWeight: "bold" }}>{"A/>"}</span>
         </a>
 
-        <a
-          href="mailto:hi@damiduuofc.dev"
-          className="navbar-connect"
-          data-cursor="disable"
-        >
-          hi@damiduuofc.dev
+        <nav aria-label="Main" className="desktop-nav">
+          <ul className="nav-links">
+            <li><a href="/" onClick={handleLogoClick} aria-label="Home"><HoverLinks text="Home" /></a></li>
+            {navLinks.filter(link => link.href !== "#contact").map(link => (
+              <li key={link.href}>
+                <a data-href={link.href} href={`/${link.href}`} aria-label={link.label}
+                  onClick={e => handleNavClick(e, link.href)}>
+                  <HoverLinks text={link.label} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <a href="/#contact" className="navbar-connect" data-cursor="disable"
+          onClick={e => handleNavClick(e, "#contact")}>
+          Let’s connect
         </a>
-
-        <ul className="nav-links">
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              <a
-                data-href={link.href}
-                href={link.href}
-                onClick={(e) => handleNavClick(e, link.href)}
-              >
-                <HoverLinks text={link.label.toUpperCase()} />
-              </a>
-            </li>
-          ))}
-        </ul>
 
         <button
           ref={toggleRef}

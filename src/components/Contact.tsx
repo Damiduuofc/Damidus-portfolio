@@ -50,7 +50,7 @@ const Contact = () => {
         }, 0);
       }
       reveal.from(".contact-signature", {
-        y: () => -window.innerHeight * 0.42, duration: 0.82,
+        y: () => -window.innerHeight * 0.09, duration: 0.82,
       }, 0).from(".contact-details, .contact-credit", {
         y: 28, opacity: 0, stagger: 0.07, duration: 0.25,
       }, 0.68);
@@ -64,6 +64,9 @@ const Contact = () => {
 
   return (
     <footer ref={footer} id="contact" className="contact-section" aria-label="Contact">
+      <h2 className="contact-invite">
+        <a href="mailto:hi@damiduuofc.dev">Let’s build <span>something</span><MdArrowOutward aria-hidden="true" /></a>
+      </h2>
       <div className="contact-signature" role="img" aria-label="Damiduuofc">
         <canvas ref={canvas} aria-hidden="true" />
         <div><i /></div>
