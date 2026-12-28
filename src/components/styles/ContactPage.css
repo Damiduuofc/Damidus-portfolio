@@ -121,7 +121,7 @@
   border-radius: 40px;
   padding: 14px 24px;
   font: 550 16px Geist,sans-serif;
-  transition: background .25s;
+  transition: background-color .25s, color .25s;
 }
 .inquiry button:enabled:hover { background: #85bdff; }
 .inquiry button:disabled {
@@ -137,7 +137,7 @@
   inset: 0;
   z-index: -1;
   color: #1266d6;
-  background: linear-gradient(currentColor, #064baa);
+  background: currentColor;
   transform: translateX(-110%);
   pointer-events: none;
 }
@@ -151,15 +151,14 @@
 .inquiry button[data-state="sending"] .send-liquid { transform: translateX(-28%); }
 .inquiry button[data-state="success"] .send-liquid { transform: translateX(0); }
 @media (prefers-reduced-motion: no-preference) {
-  .send-liquid { transition: transform .35s ease; }
+  /* Retarget the same transition from its current position when delivery finishes. */
+  .send-liquid { transition: transform .45s ease-out; }
   .inquiry button[data-state="sending"] .send-liquid {
-    animation: liquid-fill 8s ease-out forwards;
+    transform: translateX(-12%);
+    transition: transform 8s cubic-bezier(.1, .6, .25, 1);
   }
-  .inquiry button[data-state="sending"] svg { animation: liquid-wave 1.25s linear infinite; }
-  @keyframes liquid-fill {
-    0% { transform: translateX(-110%); }
-    15% { transform: translateX(-56%); }
-    100% { transform: translateX(-12%); }
+  .inquiry button:is([data-state="sending"], [data-state="success"]) .send-liquid svg {
+    animation: liquid-wave 1.25s linear infinite;
   }
   @keyframes liquid-wave { to { transform: translateY(-50%); } }
 }
