@@ -4,8 +4,9 @@ const limits = { name: 100, email: 254, phone: 24, project: 100, message: 5000, 
 export default async function contact(req, res) {
   res.setHeader("Cache-Control", "no-store");
   const fail = (status, reason) => res.status(status).json({ success: false, reason });
+  const key = process.env.RESEND_API_KEY?.trim();
   if (req.method === "GET") {
-    return res.status(200).json({ available: Boolean(process.env.RESEND_API_KEY) });
+    return res.status(200).json({ available: Boolean(key) });
   }
   if (req.method !== "POST") {
     res.setHeader("Allow", "GET, POST");
@@ -28,7 +29,6 @@ export default async function contact(req, res) {
     return fail(400, "invalid");
   }
 
-  const key = process.env.RESEND_API_KEY;
   if (!key) return fail(503, "unavailable");
 
   try {
@@ -46,7 +46,9 @@ export default async function contact(req, res) {
     });
     const result = await response.json();
     if (!response.ok || !result.id) {
-      console.warn("Email API rejected submission", response.status);
+      // Log the provider category only. Messages can contain addresses or other form data.
+      const category = /^[a-z_]{1,60}$/.test(result.name ?? "") ? result.name : "unknown";
+      console.warn("Email API rejected submission", response.status, category);
       return fail(502, "rejected");
     }
     return res.status(200).json({ success: true });
