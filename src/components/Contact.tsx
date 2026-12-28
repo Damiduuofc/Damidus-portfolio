@@ -48,10 +48,12 @@ const Contact = () => {
         reveal.to(gallery, {
           scale: 0.94, opacity: 0.1, transformOrigin: "center bottom", duration: 0.65,
         }, 0);
+        // Only the home gallery leaves room for the signature to rise above the footer.
+        reveal.from(".contact-signature", {
+          y: () => -window.innerHeight * 0.42, duration: 0.82,
+        }, 0);
       }
-      reveal.from(".contact-signature", {
-        y: () => -window.innerHeight * 0.42, duration: 0.82,
-      }, 0).from(".contact-details, .contact-credit", {
+      reveal.from(".contact-details, .contact-credit", {
         y: 28, opacity: 0, stagger: 0.07, duration: 0.25,
       }, 0.68);
       return animateSignature(art, section);

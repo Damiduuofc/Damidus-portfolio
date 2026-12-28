@@ -6,8 +6,7 @@ import "./styles/ContactPage.css";
 
 const email = "hi@damiduuofc.dev";
 
-const browserEndpoint = `https://formsubmit.co/ajax/${email}`;
-const endpoint = import.meta.env.DEV ? browserEndpoint : "/api/contact";
+const endpoint = "/api/contact";
 
 function emailDraft(fields: Record<string, FormDataEntryValue>) {
   const body = ["name", "email", "phone", "project", "reply", "message"]
@@ -19,9 +18,8 @@ function emailDraft(fields: Record<string, FormDataEntryValue>) {
 export default function ContactPage() {
   usePageMeta("Contact | Damidu Abeysinghe", "Contact Damidu Abeysinghe about web development, design, research and collaboration.", "/contact");
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
-  const [available, setAvailable] = useState(import.meta.env.DEV);
+  const [available, setAvailable] = useState(false);
   useEffect(() => {
-    if (import.meta.env.DEV) return;
     const controller = new AbortController();
     fetch(endpoint, { signal: controller.signal })
       .then(response => response.ok ? response.json() : null)
@@ -54,9 +52,7 @@ export default function ContactPage() {
       });
       if (!response.ok) throw new Error("Submission failed");
       const result = await response.json();
-      if (String(result.success) !== "true" || /activat|confirm your email/i.test(result.message ?? "")) {
-        throw new Error("Submission unconfirmed");
-      }
+      if (result.success !== true) throw new Error("Submission unconfirmed");
       form.reset();
       setPhone("");
       setWhatsapp(false);
@@ -73,8 +69,6 @@ export default function ContactPage() {
       <div className="inquiry-layout">
         <form action={endpoint} method="post" onSubmit={submit}
           onChange={() => { if (status !== "sending") setStatus("idle"); }}>
-          <input type="hidden" name="_subject" value="New portfolio inquiry" />
-          <input type="hidden" name="_template" value="table" />
           <input name="_honey" hidden tabIndex={-1} autoComplete="off" />
           <MdOutlineForum size={28} aria-hidden="true" />
           <h2>Start a conversation</h2>
